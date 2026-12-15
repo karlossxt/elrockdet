@@ -418,6 +418,11 @@
         }
         .card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
 
+        /* Portadas con títulos largos: bajar el tamaño antes del breakpoint móvil */
+        @media (max-width: 1180px) {
+            .glitch-title { font-size: 3.4rem; }
+        }
+
         @media (max-width: 768px) {
             .hero-full-container { height: 520px; }
             .glitch-title { font-size: 2.6rem; }
@@ -487,8 +492,19 @@
   <section class="hero-full-container">
     <div class="slider">
         
-        <!-- SLIDE 1: KINTO SOL -->
+        <!-- SLIDE 1: 1976-2026 -->
         <div class="slide active">
+            <div class="slide-bg" style="background-image: url('notasdiciembre/1976-hero.jpg');"></div>
+            <div class="hero-content">
+                <span style="font-size:10px; background:var(--red); color:white; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESPECIAL // 50 AÑOS</span>
+                <h1 class="glitch-title" style="font-size:clamp(2.2rem, 6.2vw, 4.6rem);">1976—2026<br>"50 AÑOS"</h1>
+                <p style="font-family:'Space Mono'; margin-bottom:30px; color:#ccc; text-transform:uppercase;">Diez discos que cumplen medio siglo: de Ramones a Queen.</p>
+                <a href="notasdiciembre/post1976DiezDiscosCincuentaAnos.html" class="hero-cta">LEER NOTA</a>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: KINTO SOL -->
+        <div class="slide">
             <div class="slide-bg" style="background-image: url('notasdiciembre/kintosol-portada.jpg');"></div>
             <div class="hero-content">
                 <span style="font-size:10px; background:var(--red); color:white; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESCENA NACIONAL // HIP HOP</span>
@@ -498,18 +514,18 @@
             </div>
         </div>
 
-        <!-- SLIDE 2: ROCO PACHUKOTE -->
+        <!-- SLIDE 3: ROCO PACHUKOTE -->
         <div class="slide">
             <div class="slide-bg" style="background-image: url('notasdiciembre/roco-pachukote-portada.jpg');"></div>
             <div class="hero-content">
                 <span style="font-size:10px; background:white; color:black; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESCENA NACIONAL // CUMBIA Y SKA</span>
-                <h1 class="glitch-title">ROCO PACHUKOTE<br>"PIEL DE OBSIDIANA"</h1>
+                <h1 class="glitch-title" style="font-size:clamp(2rem, 5.4vw, 4rem);">ROCO PACHUKOTE<br>"PIEL DE OBSIDIANA"</h1>
                 <p style="font-family:'Space Mono'; margin-bottom:30px; color:#ccc; text-transform:uppercase;">La cumbia del xoloitzcuintle, con La India Colombiana y Legend Medicina Sónica.</p>
                 <a href="notasdiciembre/postRocoPachukotePielDeObsidiana.html" class="hero-cta">LEER NOTA</a>
             </div>
         </div>
 
-        <!-- SLIDE 3: ESTRENOS DICIEMBRE -->
+        <!-- SLIDE 4: ESTRENOS DICIEMBRE -->
         <div class="slide">
             <div class="slide-bg" style="background-image: url('notasdiciembre/estrenos-diciembre-2026.jpg');"></div>
             <div class="hero-content">
@@ -522,9 +538,10 @@
 
     </div>
 
-    <!-- Puntos de navegación (Dots) - Ahora son 3 -->
+    <!-- Puntos de navegación (Dots) - Ahora son 4 -->
     <div class="slider-dots">
         <span class="dot active"></span>
+        <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
     </div>
@@ -612,6 +629,12 @@
         </div>
 
         <section class="news-grid">
+            <a href="notasdiciembre/post1976DiezDiscosCincuentaAnos.html" class="card">
+                <div class="card-img"><img src="notasdiciembre/1976-10-discos-50-anos.jpg" alt="1976–2026: 10 discos de rock que cumplen 50 años" loading="lazy"></div>
+                <span class="card-tag">ESPECIAL // 50 AÑOS</span>
+                <h4 class="card-title">1976–2026: 10 discos de rock que cumplen 50 años</h4>
+                <p class="card-excerpt">De Ramones a Eagles: medio siglo de clásicos.</p>
+            </a>
             <a href="notasdiciembre/postEstrenosDiciembre2026.html" class="card">
                 <div class="card-img"><img src="notasdiciembre/estrenos-diciembre-2026.jpg" alt="ESTRENOS: los 10 de diciembre" loading="lazy"></div>
                 <span class="card-tag">ESTRENOS // MÚSICA</span>
@@ -659,12 +682,6 @@
                 <span class="card-tag">ESCENA NACIONAL // CUMBIA Y SKA</span>
                 <h4 class="card-title">ROCO PACHUKOTE: Piel de Obsidiana</h4>
                 <p class="card-excerpt">Cumbia del xoloitzcuintle con La India Colombiana.</p>
-            </a>
-            <a href="notasdiciembre/postKintoSolDiasFrios.html" class="card">
-                <div class="card-img"><img src="notasdiciembre/kintosol-portada.jpg" alt="KINTO SOL: Días Fríos" loading="lazy"></div>
-                <span class="card-tag">ESCENA NACIONAL // HIP HOP</span>
-                <h4 class="card-title">KINTO SOL: Días Fríos</h4>
-                <p class="card-excerpt">El álbum número 20 de los hermanos García.</p>
             </a>
         </section>
 
