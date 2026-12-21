@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="ELROCK | Especial 50 Años de KISS Alive!">
     <meta property="og:description" content="ELROCK | Especial 50 Años de KISS Alive!">
     <meta property="og:type" content="article">
@@ -153,6 +161,10 @@
         .view-counter i { font-size: 13px; }
         #view-counter { color: var(--accent); font-weight: 700; }
         </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/post-kiss-alive.html">
+    <meta name="description" content="ELROCK | Especial 50 Años de KISS Alive!">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -219,6 +231,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 
 </html>

@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="ELROCK | The Brain Rage: TOC - El Laberinto de la Mente">
     <meta property="og:description" content="ELROCK | The Brain Rage: TOC - El Laberinto de la Mente">
     <meta property="og:type" content="article">
@@ -132,6 +140,10 @@
             .meta-info { flex-direction: column; gap: 10px; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/toc.html">
+    <meta name="description" content="ELROCK | The Brain Rage: TOC - El Laberinto de la Mente">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -172,7 +184,7 @@
 
             <p>En resumen, este tema captura la esencia de una banda que no teme abordar temas difíciles. Es una pieza que es tan reflexiva como poderosa, diseñada para dejar al oyente sumergido en un estado de análisis personal.</p>
 
-            <a href="https://open.spotify.com/album/TU_LINK_SPOTIFY" class="spotify-link" target="_blank">
+            <a href="https://open.spotify.com/album/TU_LINK_SPOTIFY" class="spotify-link" target="_blank" rel="noopener noreferrer">
                 ESCUCHAR "TOC" EN SPOTIFY
             </a>
         </div>
@@ -186,5 +198,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

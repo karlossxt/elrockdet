@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="ELROCK | Inoxia: Estreno de Datura Stramonium">
     <meta property="og:description" content="ELROCK | Inoxia: Estreno de Datura Stramonium">
     <meta property="og:type" content="article">
@@ -132,6 +140,10 @@
             .premiere-banner h2 { font-size: 1.8rem; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/inoxia.html">
+    <meta name="description" content="ELROCK | Inoxia: Estreno de Datura Stramonium">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -177,7 +189,7 @@
 
             <p>La cita es este 11 de marzo a través de su canal oficial de YouTube. Prepárense para una experiencia sensorial que no dejará a nadie indiferente.</p>
 
-            <a href="https://www.youtube.com/c/TU_CANAL_DE_INOXIA" class="youtube-btn" target="_blank">
+            <a href="https://www.youtube.com/c/TU_CANAL_DE_INOXIA" class="youtube-btn" target="_blank" rel="noopener noreferrer">
                 VER EN YOUTUBE
             </a>
         </div>
@@ -191,6 +203,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 
 </html>

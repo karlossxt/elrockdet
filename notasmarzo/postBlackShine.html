@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
     <link rel="apple-touch-icon" href="../favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BLACK SHINE | El acecho del "Night Hunter": Metal Mexicano de Exportación</title>
     <meta property="article:published_time" content="2026-03-01">
 
@@ -128,6 +137,10 @@
         .view-counter i { font-size: 13px; }
         #view-counter { color: var(--accent); font-weight: 700; }
         </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html">
+    <meta name="description" content="Black Shine presenta su álbum debut. 12 tracks de energía pura, riffs contundentes y una narrativa conceptual que marca un hito en la escena nacional.">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -149,9 +162,9 @@
                 
                 <!-- BOTONES DE COMPARTIR DEBAJO DEL TITULO -->
                 <div class="header-share">
-                    <a href="https://wa.me/?text=Black Shine lanza Night Hunter: https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html" target="_blank"><i class="fab fa-whatsapp"></i> WHATSAPP</a>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html" target="_blank"><i class="fab fa-facebook-f"></i> SHARE</a>
-                    <a href="https://twitter.com/intent/tweet?url=https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html" target="_blank"><i class="fab fa-x-twitter"></i> TWEET</a>
+                    <a href="https://wa.me/?text=Black Shine lanza Night Hunter: https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WHATSAPP</a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> SHARE</a>
+                    <a href="https://twitter.com/intent/tweet?url=https://elrockdetodoslosdias.com.mx/notasmarzo/postBlackShine.html" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> TWEET</a>
                 </div>
             </header>
         </div>
@@ -209,10 +222,10 @@
 
                     <h4>CONECTA CON BLACK SHINE:</h4>
                     <ul class="social-footer-list">
-                        <li><a href="https://www.youtube.com/@BlackShineband" target="_blank">YOUTUBE</a></li>
-                        <li><a href="https://www.facebook.com/BlackShineBand/" target="_blank">FACEBOOK</a></li>
-                        <li><a href="https://www.instagram.com/blackshineband/" target="_blank">INSTAGRAM</a></li>
-                        <li><a href="https://linktr.ee/blackshineband" target="_blank">LINKTREE</a></li>
+                        <li><a href="https://www.youtube.com/@BlackShineband" target="_blank" rel="noopener noreferrer">YOUTUBE</a></li>
+                        <li><a href="https://www.facebook.com/BlackShineBand/" target="_blank" rel="noopener noreferrer">FACEBOOK</a></li>
+                        <li><a href="https://www.instagram.com/blackshineband/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></li>
+                        <li><a href="https://linktr.ee/blackshineband" target="_blank" rel="noopener noreferrer">LINKTREE</a></li>
                     </ul>
                 </div>
             </div>
@@ -238,5 +251,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

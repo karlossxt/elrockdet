@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
     <link rel="apple-touch-icon" href="../favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Y REDES SOCIALES -->
     <title>ESCENA | ZECTA LUZ: El juicio de las sombras en su nuevo single</title>
@@ -70,6 +79,9 @@
             .container { padding: 30px 15px; }
         }
 </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/notasmarzo/postzecta.html">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -146,5 +158,13 @@
     <div class="view-counter" style="text-align:center; padding:20px 0; font-family:'Space Mono'; font-size:11px; color:#888;"><i class="fas fa-eye"></i> <span id="view-counter">...</span></div>
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

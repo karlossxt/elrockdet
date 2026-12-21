@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3743543141376202"
-     crossorigin="anonymous"></script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3H9PZRVX86');
-  </script>
- <meta name="facebook-domain-verification" content="j3k6uw3jg20gxqetxrd4k2teszzua6" />
-  <!-- Enlace para tu Feed RSS (Fuera del script, libre en el head) -->
-  <link rel="alternate" type="application/rss+xml" title="Feed RSS de El Rock de todos los Días" href="/feed.xml" />
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3743543141376202"
+       crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+    <meta name="facebook-domain-verification" content="j3k6uw3jg20gxqetxrd4k2teszzua6" />
+    <!-- Enlace para tu Feed RSS (Fuera del script, libre en el head) -->
+    <link rel="alternate" type="application/rss+xml" title="Feed RSS de El Rock de todos los Días" href="/feed.xml" />
+
     <title>El Rock de todos los Días | Música con Maciza y Cueros</title>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/">
     <meta name="description" content="Archivo independiente de cultura y ruido. Rock, metal y música underground mexicana.">
     <meta name="google-site-verification" content="hL7eMihNEkz9KDl6pdTm0L86GparI1IQ5pdPaqA9PfY" />
     <meta property="og:title" content="El Rock de todos los Días">
@@ -33,8 +34,8 @@
     <meta name="twitter:image" content="https://elrockdetodoslosdias.com.mx/logo-rock-og.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://stream.zeno.fm">
+    <link rel="preload" as="image" href="notasdiciembre/1976-hero.webp" fetchpriority="high">
     <link rel="stylesheet" href="fontawesome-all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;700;900&family=Syncopate:wght@700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -75,15 +76,7 @@
     }
     </script>
     <style>
-        /* Definición de variables globales por seguridad */
-        :root {
-            --red: #df2525;
-            --green: #00ff00;
-            --cyan: #00ffff;
-            --purple: #8a2be2;
-            --amber: #ffbf00;
-        }
-
+        /* Paleta definida en styles.css */
         body {
             background-color: #1a1a1a;
             display: flex;
@@ -120,7 +113,7 @@
         .hero-cta:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px var(--cyan); }
 
         .slider-dots { position: absolute; bottom: 30px; right: 80px; display: flex; gap: 15px; z-index: 20; }
-        .dot { width: 12px; height: 12px; background: #333; border-radius: 50%; cursor: pointer; }
+        .dot { width: 12px; height: 12px; background: #333; border: none; padding: 0; border-radius: 50%; cursor: pointer; }
         .dot.active { background: var(--red); width: 40px; border-radius: 10px; transition: 0.3s; }
 
         .content-wrapper { padding: 60px 40px; }
@@ -128,14 +121,14 @@
         .section-header-bar h3 { font-family: 'Syne'; font-size: 2.2rem; font-style: italic; text-transform: uppercase; }
         .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 30px; margin-bottom: 80px; }
 
-        .card { text-decoration: none; color: inherit; background: #0a0a0a; border: 1px solid #222; padding: 15px; transition: 0.3s; display: flex; flex-direction: column; }
-        .card:hover { border-color: white; transform: translateY(-5px); }
+        .card { text-decoration: none; color: inherit; background: #0f0f0f; border: 1px solid #222; padding: 15px; transition: 0.3s; display: flex; flex-direction: column; }
+        .card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
         .card-img { width: 100%; height: 200px; overflow: hidden; margin-bottom: 15px; flex-shrink: 0; }
         .card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 0.4s; }
         .card:hover .card-img img { filter: grayscale(0); }
         .card-tag { font-family: 'Space Mono'; font-size: 10px; font-weight: 900; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; display: block; flex-shrink: 0; }
         .card-title { font-family: 'Syne'; font-size: 1.4rem; line-height: 1.1; text-transform: uppercase; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .card-excerpt { font-family: 'Space Mono'; font-size: 11px; color: #666; line-height: 1.4; margin-top: auto; }
+        .card-excerpt { font-family: 'Space Mono'; font-size: 11px; color: #8e8e93; line-height: 1.4; margin-top: auto; }
 
         .ruido-wrapper {
             position: relative;
@@ -150,7 +143,7 @@
             left: 25px;
             width: 100%;
             height: 100%;
-            background-color: #df2525;
+            background-color: var(--red);
             z-index: 0;
         }
 
@@ -203,7 +196,7 @@
             letter-spacing: -2px;
         }
 
-        .ruido-title-big span { color: #df2525; }
+        .ruido-title-big span { color: var(--red); }
 
         .cta-desc-container {
             position: relative;
@@ -351,7 +344,6 @@
             display: flex;
             align-items: center;
             gap: 30px;
-            animation: scrollMarquee 32s linear infinite;
         }
 
         .marquee-track:hover { animation-play-state: paused; }
@@ -403,21 +395,6 @@
 
         .partner-logo:hover .partner-name { color: var(--red); }
 
-        @keyframes scrollMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .card { background: #0f0f0f; border: 1px solid #222; padding: 15px; }
-
-        .nav-links { transition: opacity 0.25s ease, transform 0.25s ease; }
-        @media (max-width: 768px) {
-            .nav-links { opacity: 0; transform: translateY(-8px); pointer-events: none; display: flex; }
-            .nav-links.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
-            .burger-menu { z-index: 1001; position: relative; }
-        }
-        .card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-
         /* Portadas con títulos largos: bajar el tamaño antes del breakpoint móvil */
         @media (max-width: 1180px) {
             .glitch-title { font-size: 3.4rem; }
@@ -443,9 +420,7 @@
             .aliados-header-line { width: 30px; }
             .partner-logo { width: 140px; height: 105px; padding: 12px; }
             .aliados-marquee::before, .aliados-marquee::after { width: 50px; }
-            .fanzine-footer { padding: 50px 20px; }
             .section-divider { margin: 0 0 25px; }
-            .editorial-box { transform: none; }
         }
 
         @media (max-width: 480px) {
@@ -464,7 +439,6 @@
             .aliados-subtitle { letter-spacing: 2px; font-size: 9px; }
             .partner-logo { width: 120px; height: 95px; }
             .partner-name { font-size: 8px; }
-            .fanzine-footer { padding: 45px 18px; }
         }
     </style>
 </head>
@@ -474,9 +448,9 @@
 
     <nav class="main-nav">
         <a href="index.html" class="logo">
-            <img src="logo-rock.webp" alt="RDT." class="nav-logo-icon">
+            <img src="logo-rock.webp" alt="El Rock de todos los Días - Inicio" class="nav-logo-icon">
         </a>
-        <div class="burger-menu" id="burger"><i class="fas fa-bars"></i></div>
+        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
         <div class="nav-links" id="menu">
             <a href="musica.html">Música</a>
             <a href="escena.html">Escena</a>
@@ -494,7 +468,7 @@
         
         <!-- SLIDE 1: 1976-2026 -->
         <div class="slide active">
-            <div class="slide-bg" style="background-image: url('notasdiciembre/1976-hero.jpg');"></div>
+            <div class="slide-bg" style="background-image: url('notasdiciembre/1976-hero.webp');"></div>
             <div class="hero-content">
                 <span style="font-size:10px; background:var(--red); color:white; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESPECIAL // 50 AÑOS</span>
                 <h1 class="glitch-title" style="font-size:clamp(1.9rem, 4.6vw, 4.4rem);">10 DISCOS<br>"50 AÑOS EN 2026"</h1>
@@ -505,10 +479,10 @@
 
         <!-- SLIDE 2: KINTO SOL -->
         <div class="slide">
-            <div class="slide-bg" style="background-image: url('notasdiciembre/kintosol-portada.jpg');"></div>
+            <div class="slide-bg" style="background-image: url('notasdiciembre/kintosol-portada.webp');"></div>
             <div class="hero-content">
                 <span style="font-size:10px; background:var(--red); color:white; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESCENA NACIONAL // HIP HOP</span>
-                <h1 class="glitch-title">KINTO SOL<br>"DÍAS FRÍOS"</h1>
+                <h2 class="glitch-title">KINTO SOL<br>"DÍAS FRÍOS"</h2>
                 <p style="font-family:'Space Mono'; margin-bottom:30px; color:#ccc; text-transform:uppercase;">El disco número 20 de los hermanos García: rap con raíz migrante.</p>
                 <a href="notasdiciembre/postKintoSolDiasFrios.html" class="hero-cta">LEER NOTA</a>
             </div>
@@ -516,10 +490,10 @@
 
         <!-- SLIDE 3: ROCO PACHUKOTE -->
         <div class="slide">
-            <div class="slide-bg" style="background-image: url('notasdiciembre/roco-pachukote-portada.jpg');"></div>
+            <div class="slide-bg" style="background-image: url('notasdiciembre/roco-pachukote-portada.webp');"></div>
             <div class="hero-content">
                 <span style="font-size:10px; background:white; color:black; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESCENA NACIONAL // CUMBIA Y SKA</span>
-                <h1 class="glitch-title" style="font-size:clamp(2rem, 5.4vw, 4rem);">ROCO PACHUKOTE<br>"PIEL DE OBSIDIANA"</h1>
+                <h2 class="glitch-title" style="font-size:clamp(2rem, 5.4vw, 4rem);">ROCO PACHUKOTE<br>"PIEL DE OBSIDIANA"</h2>
                 <p style="font-family:'Space Mono'; margin-bottom:30px; color:#ccc; text-transform:uppercase;">La cumbia del xoloitzcuintle, con La India Colombiana y Legend Medicina Sónica.</p>
                 <a href="notasdiciembre/postRocoPachukotePielDeObsidiana.html" class="hero-cta">LEER NOTA</a>
             </div>
@@ -527,10 +501,10 @@
 
         <!-- SLIDE 4: ESTRENOS DICIEMBRE -->
         <div class="slide">
-            <div class="slide-bg" style="background-image: url('notasdiciembre/estrenos-diciembre-2026.jpg');"></div>
+            <div class="slide-bg" style="background-image: url('notasdiciembre/estrenos-diciembre-2026.webp');"></div>
             <div class="hero-content">
                 <span style="font-size:10px; background:var(--red); color:white; padding:3px 8px; font-family:'Space Mono'; font-weight:900;">ESTRENOS // MÚSICA</span>
-                <h1 class="glitch-title">ESTRENOS<br>"LOS 10 DEL MES"</h1>
+                <h2 class="glitch-title">ESTRENOS<br>"LOS 10 DEL MES"</h2>
                 <p style="font-family:'Space Mono'; margin-bottom:30px; color:#ccc; text-transform:uppercase;">Aterciopelados, Mastodon, Kerry King y Bruce Dickinson, entre los lanzamientos.</p>
                 <a href="notasdiciembre/postEstrenosDiciembre2026.html" class="hero-cta">LEER NOTA</a>
             </div>
@@ -540,17 +514,17 @@
 
     <!-- Puntos de navegación (Dots) - Ahora son 4 -->
     <div class="slider-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+        <button type="button" class="dot active" aria-label="Ir a la diapositiva 1"></button>
+        <button type="button" class="dot" aria-label="Ir a la diapositiva 2"></button>
+        <button type="button" class="dot" aria-label="Ir a la diapositiva 3"></button>
+        <button type="button" class="dot" aria-label="Ir a la diapositiva 4"></button>
     </div>
 </section>
     <!-- NUEVOS DECIBELES -->
 <div class="decibels-dedicated">
     <div style="font-family:'Space Mono'; font-size:10px; font-weight:700; letter-spacing:3px; color:var(--green); text-transform:uppercase; margin-bottom:20px; text-align:center;">NUEVOS DECIBELES</div>
     <div class="decibels-grid">
-        <a href="javascript:void(0)" class="decibels-card"
+        <button type="button" class="decibels-card"
            data-artist="RUIDO NOCTURNO"
            data-song="ENGAÑAR A LA MUERTE"
            data-img="notasoctubre/ruido-nocturno-enganar-a-la-muerte-hero.webp"
@@ -564,8 +538,8 @@
                 <span class="decibels-card-song">ENGAÑAR A LA MUERTE</span>
                 <span class="decibels-card-artist">RUIDO NOCTURNO</span>
             </div>
-        </a>
-        <a href="javascript:void(0)" class="decibels-card"
+        </button>
+        <button type="button" class="decibels-card"
            data-artist="DARK SHADOW"
            data-song="BRAVE THE STORM"
            data-img="notasoctubre/dark-shadow-brave-the-storm-hero.webp"
@@ -579,8 +553,8 @@
                 <span class="decibels-card-song">BRAVE THE STORM</span>
                 <span class="decibels-card-artist">DARK SHADOW</span>
             </div>
-        </a>
-        <a href="javascript:void(0)" class="decibels-card"
+        </button>
+        <button type="button" class="decibels-card"
            data-artist="ARUSAL"
            data-song="REVERBERACIÓN"
            data-img="notasjulio/REVERBERACI%C3%93N.webp"
@@ -592,21 +566,21 @@
                 <span class="decibels-card-song">REVERBERACIÓN</span>
                 <span class="decibels-card-artist">ARUSAL</span>
             </div>
-        </a>
-        <a href="javascript:void(0)" class="decibels-card"
+        </button>
+        <button type="button" class="decibels-card"
            data-artist="ASEDIO"
            data-song="SED DE ANIQUILACIÓN"
            data-img="notasjulio/sedasedioportada.webp"
            data-embed="https://www.youtube.com/embed/wjCProX4Yvk"
            data-link="https://www.youtube.com/watch?v=wjCProX4Yvk"
-           data-desc="Asedio regresa con 'Sed de Aniquilación', un tracks de metal crudo que no da tregua. Potencia, actitud y la esencia del underground mexicano en cada riff.">
+           data-desc="Asedio regresa con 'Sed de Aniquilación', un track de metal crudo que no da tregua. Potencia, actitud y la esencia del underground mexicano en cada riff.">
             <img src="notasjulio/sedasedioportada.webp" alt="Asedio - Sed de Aniquilación" loading="lazy">
             <div class="decibels-card-meta">
                 <span class="decibels-card-song">SED DE ANIQUILACIÓN</span>
                 <span class="decibels-card-artist">ASEDIO</span>
             </div>
-        </a>
-        <a href="javascript:void(0)" class="decibels-card"
+        </button>
+        <button type="button" class="decibels-card"
            data-artist="DAKURI"
            data-song="VOICES"
            data-img="notasjulio/dakuriportada.webp"
@@ -618,7 +592,7 @@
                 <span class="decibels-card-song">VOICES</span>
                 <span class="decibels-card-artist">DAKURI</span>
             </div>
-        </a>
+        </button>
     </div>
 </div>
     <main class="content-wrapper">
@@ -636,7 +610,7 @@
                 <p class="card-excerpt">De Ramones a Eagles: medio siglo de clásicos.</p>
             </a>
             <a href="notasdiciembre/postEstrenosDiciembre2026.html" class="card">
-                <div class="card-img"><img src="notasdiciembre/estrenos-diciembre-2026.jpg" alt="ESTRENOS: los 10 de diciembre" loading="lazy"></div>
+                <div class="card-img"><img src="notasdiciembre/estrenos-diciembre-2026.webp" alt="ESTRENOS: los 10 de diciembre" loading="lazy"></div>
                 <span class="card-tag">ESTRENOS // MÚSICA</span>
                 <h4 class="card-title">ESTRENOS: los 10 de diciembre</h4>
                 <p class="card-excerpt">Diez lanzamientos entre finales de noviembre y el 11 de diciembre.</p>
@@ -678,7 +652,7 @@
                 <p class="card-excerpt">Treinta años de trayectoria y boom bap.</p>
             </a>
             <a href="notasdiciembre/postRocoPachukotePielDeObsidiana.html" class="card">
-                <div class="card-img"><img src="notasdiciembre/roco-pachukote-portada.jpg" alt="ROCO PACHUKOTE: Piel de Obsidiana" loading="lazy"></div>
+                <div class="card-img"><img src="notasdiciembre/roco-pachukote-portada.webp" alt="ROCO PACHUKOTE: Piel de Obsidiana" loading="lazy"></div>
                 <span class="card-tag">ESCENA NACIONAL // CUMBIA Y SKA</span>
                 <h4 class="card-title">ROCO PACHUKOTE: Piel de Obsidiana</h4>
                 <p class="card-excerpt">Cumbia del xoloitzcuintle con La India Colombiana.</p>
@@ -700,7 +674,7 @@
                 <p class="card-excerpt">Un dueto sobre el duelo y la culpa, a dos voces.</p>
             </a>
             <a href="notasdiciembre/postRocoPachukotePielDeObsidiana.html" class="card">
-                <div class="card-img"><img src="notasdiciembre/roco-pachukote-portada.jpg" alt="Roco Pachukote" loading="lazy"></div>
+                <div class="card-img"><img src="notasdiciembre/roco-pachukote-portada.webp" alt="Roco Pachukote" loading="lazy"></div>
                 <span class="card-tag" style="color:var(--red);">CUMBIA Y SKA // MÉXICO</span>
                 <h4 class="card-title">ROCO PACHUKOTE: «Piel de Obsidiana»</h4>
                 <p class="card-excerpt">Cumbia, bullerengue y ska para el xoloitzcuintle.</p>
@@ -752,8 +726,8 @@
                 <p>Tu banda tiene algo que decir. Nosotros tenemos los megáfonos. Si haces ruido diferente, si tu música late fuera de lo común — este es tu espacio. No esperes a que alguien te descubra. Descúbrete aquí.</p>
             </div>
             <div class="cta-buttons-row">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhoaPAl3rnbkPYtoEvUBs8gp0GNR0GMY5lxlljw1ZVjuEIow/viewform?pli=1" target="_blank" class="btn-ruido btn-filled btn-pulse">Enviar tu Estreno</a>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7JPodMDp26teohjaVLyUp_VUP4Fc6bRMSdxEtLiBAqlr_Jg/viewform" target="_blank" class="btn-ruido btn-outline">Solicitar Entrevista</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhoaPAl3rnbkPYtoEvUBs8gp0GNR0GMY5lxlljw1ZVjuEIow/viewform?pli=1" target="_blank" class="btn-ruido btn-filled btn-pulse" rel="noopener noreferrer">Enviar tu Estreno</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7JPodMDp26teohjaVLyUp_VUP4Fc6bRMSdxEtLiBAqlr_Jg/viewform" target="_blank" class="btn-ruido btn-outline" rel="noopener noreferrer">Solicitar Entrevista</a>
             </div>
             <p class="form-privacy-note">Para adjuntar archivos necesitas iniciar sesión en Google. <a href="aviso-de-privacidad.html">Conoce cómo tratamos tus datos</a>.</p>
         </section>
@@ -769,16 +743,16 @@
         <div class="aliados-marquee">
             <div class="marquee-wrapper">
                 <div class="marquee-track">
-                    <a href="https://www.facebook.com/TwistedProgFest" class="partner-logo" target="_blank"><img src="logo-twistedd.png" alt="Twisted Prog Fest" loading="lazy"><span class="partner-name">Twisted Prog Fest</span></a>
-                    <a href="https://www.facebook.com/MadameBleuManager" class="partner-logo" target="_blank"><img src="logo-madame.webp" alt="Madame Bleu" loading="lazy"><span class="partner-name">Madame Bleu</span></a>
-                    <a href="https://www.facebook.com/wearethepointmusic" class="partner-logo" target="_blank"><img src="logo-We're the.webp" alt="We Are The Point" loading="lazy"><span class="partner-name">We Are The Point</span></a>
-                    <a href="https://www.facebook.com/PremiosdeMetalKalani" class="partner-logo" target="_blank"><img src="logo-premios.webp" alt="Premios de Metal Kalani" loading="lazy"><span class="partner-name">Premios Kalani</span></a>
-                    <a href="https://www.facebook.com/fotorock21" class="partner-logo" target="_blank"><img src="logo-fotorock.png" alt="FotoRock 21" loading="lazy"><span class="partner-name">FotoRock 21</span></a>
-                    <a href="https://www.facebook.com/TwistedProgFest" class="partner-logo" target="_blank"><img src="logo-twistedd.png" alt="Twisted Prog Fest" loading="lazy"><span class="partner-name">Twisted Prog Fest</span></a>
-                    <a href="https://www.facebook.com/MadameBleuManager" class="partner-logo" target="_blank"><img src="logo-madame.webp" alt="Madame Bleu" loading="lazy"><span class="partner-name">Madame Bleu</span></a>
-                    <a href="https://www.facebook.com/wearethepointmusic" class="partner-logo" target="_blank"><img src="logo-We're the.webp" alt="We Are The Point" loading="lazy"><span class="partner-name">We Are The Point</span></a>
-                    <a href="https://www.facebook.com/PremiosdeMetalKalani" class="partner-logo" target="_blank"><img src="logo-premios.webp" alt="Premios de Metal Kalani" loading="lazy"><span class="partner-name">Premios Kalani</span></a>
-                    <a href="https://www.facebook.com/fotorock21" class="partner-logo" target="_blank"><img src="logo-fotorock.png" alt="FotoRock 21" loading="lazy"><span class="partner-name">FotoRock 21</span></a>
+                    <a href="https://www.facebook.com/TwistedProgFest" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-twistedd.png" alt="Twisted Prog Fest" loading="lazy"><span class="partner-name">Twisted Prog Fest</span></a>
+                    <a href="https://www.facebook.com/MadameBleuManager" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-madame.webp" alt="Madame Bleu" loading="lazy"><span class="partner-name">Madame Bleu</span></a>
+                    <a href="https://www.facebook.com/wearethepointmusic" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-We're the.webp" alt="We Are The Point" loading="lazy"><span class="partner-name">We Are The Point</span></a>
+                    <a href="https://www.facebook.com/PremiosdeMetalKalani" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-premios.webp" alt="Premios de Metal Kalani" loading="lazy"><span class="partner-name">Premios Kalani</span></a>
+                    <a href="https://www.facebook.com/fotorock21" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-fotorock.png" alt="FotoRock 21" loading="lazy"><span class="partner-name">FotoRock 21</span></a>
+                    <a href="https://www.facebook.com/TwistedProgFest" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-twistedd.png" alt="Twisted Prog Fest" loading="lazy"><span class="partner-name">Twisted Prog Fest</span></a>
+                    <a href="https://www.facebook.com/MadameBleuManager" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-madame.webp" alt="Madame Bleu" loading="lazy"><span class="partner-name">Madame Bleu</span></a>
+                    <a href="https://www.facebook.com/wearethepointmusic" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-We're the.webp" alt="We Are The Point" loading="lazy"><span class="partner-name">We Are The Point</span></a>
+                    <a href="https://www.facebook.com/PremiosdeMetalKalani" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-premios.webp" alt="Premios de Metal Kalani" loading="lazy"><span class="partner-name">Premios Kalani</span></a>
+                    <a href="https://www.facebook.com/fotorock21" class="partner-logo" target="_blank" rel="noopener noreferrer"><img src="logo-fotorock.png" alt="FotoRock 21" loading="lazy"><span class="partner-name">FotoRock 21</span></a>
                 </div>
             </div>
         </div>
@@ -787,14 +761,14 @@
     <!-- DECIBELS MODAL -->
     <div class="decibels-modal-overlay" id="decibelsModal">
         <div class="decibels-modal">
-            <button class="decibels-modal-close" id="modalClose">&times;</button>
+            <button type="button" class="decibels-modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
             <img class="decibels-modal-art" id="modalArt" src="" alt="">
             <span class="decibels-modal-artist" id="modalArtist"></span>
             <h3 class="decibels-modal-song" id="modalSong"></h3>
             <p class="decibels-modal-desc" id="modalDesc"></p>
-            <iframe class="decibels-modal-embed" id="modalEmbed" src="" allow="encrypted-media" allowfullscreen></iframe>
+            <iframe class="decibels-modal-embed" id="modalEmbed" src="" title="Reproductor de música" allow="encrypted-media" allowfullscreen></iframe>
             <div class="decibels-modal-links">
-                <a class="decibels-modal-link" id="modalLink" href="#" target="_blank">Escuchar →</a>
+                <a class="decibels-modal-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Escuchar →</a>
                 <a class="decibels-modal-link" id="modalNote" href="#" style="display:none;">Leer nota →</a>
             </div>
         </div>
@@ -805,14 +779,14 @@
             <div class="footer-column">
                 <h5 class="f-title">SOCIAL</h5>
                 <div class="f-links-list">
-                    <a href="https://www.instagram.com/elrockdetodoslosdias/" target="_blank"><i class="fab fa-instagram"></i> INSTAGRAM</a>
-                    <a href="https://www.facebook.com/ElRockdetodoslosDias" target="_blank"><i class="fab fa-facebook-f"></i> FACEBOOK</a>
-                    <a href="https://twitter.com/ElRockde" target="_blank"><i class="fab fa-x-twitter"></i> TWITTER / X</a>
-                    <a href="https://www.tiktok.com/@elrockdetodoslosdias" target="_blank"><i class="fab fa-tiktok"></i> TIKTOK</a>
+                    <a href="https://www.instagram.com/elrockdetodoslosdias/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> INSTAGRAM</a>
+                    <a href="https://www.facebook.com/ElRockdetodoslosDias" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> FACEBOOK</a>
+                    <a href="https://twitter.com/ElRockde" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> TWITTER / X</a>
+                    <a href="https://www.tiktok.com/@elrockdetodoslosdias" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i> TIKTOK</a>
                 </div>
                 <h5 class="f-title" style="margin-top:30px;">CONTACTO DIRECTO</h5>
                 <div class="f-contact-links">
-                    <a href="https://wa.me/525519204557" target="_blank"><i class="fab fa-whatsapp"></i> 55 1920 4557</a>
+                    <a href="https://wa.me/525519204557" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> 55 1920 4557</a>
                     <a href="mailto:elrockdetodoslosdias@gmail.com"><i class="far fa-envelope"></i> elrockdetodoslosdias@gmail.com</a>
                     <a href="mailto:prensa@elrockdetodoslosdias.com.mx"><i class="far fa-envelope"></i> prensa@elrockdetodoslosdias.com.mx</a>
                 </div>
@@ -835,9 +809,9 @@
                 </div>
                 <h5 class="f-title" style="margin-top:30px;">COMUNIDAD</h5>
                 <div class="f-links-list">
-                    <a href="https://discord.gg/Ey7sdqwDaW" target="_blank"><i class="fab fa-discord"></i> DISCORD</a>
-                    <a href="https://www.twitch.tv/elrockdetodoslosdias" target="_blank"><i class="fab fa-twitch"></i> TWITCH</a>
-                    <a href="#" target="_blank"><i class="fab fa-youtube"></i> YOUTUBE</a>
+                    <a href="https://discord.gg/Ey7sdqwDaW" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i> DISCORD</a>
+                    <a href="https://www.twitch.tv/elrockdetodoslosdias" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitch"></i> TWITCH</a>
+                    <a href="https://www.youtube.com/@elrockdetodoslosdias971/featured" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> YOUTUBE</a>
                 </div>
             </div>
         </div>
@@ -871,6 +845,7 @@
                 song.textContent = this.dataset.song;
                 desc.textContent = this.dataset.desc;
                 embed.src = this.dataset.embed;
+                embed.classList.toggle('is-video', /(?:youtube\.com|youtu\.be)/.test(this.dataset.embed || ''));
                 link.href = this.dataset.link;
                 link.textContent = this.dataset.linkLabel || 'Escuchar →';
                 if (this.dataset.note) {
@@ -879,6 +854,7 @@
                 } else {
                     note.style.display = 'none';
                 }
+                if (window.erdPauseRadio) window.erdPauseRadio();
                 modal.classList.add('open');
             });
         });
@@ -891,6 +867,9 @@
         close.addEventListener('click', closeModal);
         modal.addEventListener('click', function(e) {
             if (e.target === this) closeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
         });
     })();
 
@@ -920,51 +899,20 @@
             timer = setInterval(nextSlide, 5000);
         });
     });
-
-    const burger = document.getElementById('burger');
-    const menu = document.getElementById('menu');
-    const burgerIcon = burger.querySelector('i');
-
-    function toggleMenu(force) {
-        const isOpen = force !== undefined ? force : !menu.classList.contains('active');
-        menu.classList.toggle('active', isOpen);
-        burgerIcon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-    }
-
-    burger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleMenu();
-    });
-
-    menu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => toggleMenu(false));
-    });
-
-    document.addEventListener('click', (e) => {
-        if (menu.classList.contains('active') && !menu.contains(e.target) && e.target !== burger) {
-            toggleMenu(false);
-        }
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && menu.classList.contains('active')) {
-            toggleMenu(false);
-        }
-    });
 </script>
 
     <!-- RADIO PLAYER -->
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 

@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
     <link rel="apple-touch-icon" href="../favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ESCENA | Vardök celebra su primer año con “Perdición”</title>
     <meta property="article:published_time" content="2026-04-01">
 
@@ -149,6 +158,10 @@
         .view-counter i { font-size: 13px; }
         #view-counter { color: var(--accent); font-weight: 700; }
         </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/notasabril/postVardok.html">
+    <meta name="description" content="La banda de la CDMX consolida su presencia en la escena independiente con un nuevo trallazo energético.">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -231,5 +244,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

@@ -420,6 +420,8 @@
             .meta-info { font-size: 9px; }
         }
     </style>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -484,7 +486,7 @@
                     <span class="credits-details">Sencillo · 26 de noviembre de 2026 · México · Post-punk y electroclash</span>
                 </div>
                 <div class="social-links">
-                    <a href="https://youtu.be/rjFAXAL6YNg" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Escuchar en YouTube</a>
+                    <a href="https://youtu.be/rjFAXAL6YNg" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> Escuchar en YouTube</a>
                 </div>
             </div>
             <section class="otros-ruidos">
@@ -506,7 +508,7 @@
                 <p class="otros-card-excerpt">Rock neo norteño en cuatro ciudades.</p>
             </a>
             <a href="postKintoSolDiasFrios.html" class="otros-card">
-                <div class="otros-card-img"><img src="kintosol-portada.jpg" alt="Kinto Sol — Días Fríos"></div>
+                <div class="otros-card-img"><img src="kintosol-portada.webp" alt="Kinto Sol — Días Fríos"></div>
                 <span class="otros-card-tag">HIP HOP</span>
                 <h4 class="otros-card-title">KINTO SOL: Días Fríos</h4>
                 <p class="otros-card-excerpt">Veinte discos de migración y orgullo mexicano.</p>
@@ -549,7 +551,7 @@
                         </div>
                     </a>
                     <a href="postKintoSolDiasFrios.html" class="otros-mini-card">
-                        <div class="otros-mini-img"><img src="kintosol-portada.jpg" alt="Kinto Sol — Días Fríos"></div>
+                        <div class="otros-mini-img"><img src="kintosol-portada.webp" alt="Kinto Sol — Días Fríos"></div>
                         <div class="otros-mini-info">
                             <span class="otros-mini-tag">HIP HOP</span>
                             <span class="otros-mini-title">KINTO SOL: Días Fríos</span>
@@ -561,21 +563,29 @@
     </div>
 
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

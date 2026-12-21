@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elrock-v1';
+const CACHE_NAME = 'elrock-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -38,21 +38,18 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  if (url.origin !== location.origin) {
-    if (request.destination === 'image') {
-      event.respondWith(
-        caches.match(request).then((cached) => cached || fetch(request))
-      );
-    }
-    return;
-  }
+  // Recursos de terceros: dejar que el navegador los maneje
+  if (url.origin !== location.origin) return;
 
+  // Navegación: red primero, con respaldo en caché
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((networkResponse) => {
-          const copy = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (networkResponse.ok) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return networkResponse;
         })
         .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
@@ -60,14 +57,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Estáticos: stale-while-revalidate
+  // Sirve la copia en caché al instante y la actualiza en segundo plano,
+  // así los cambios de CSS/JS llegan sin tener que cambiar CACHE_NAME.
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((networkResponse) => {
-        const copy = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        return networkResponse;
-      });
+      const networkFetch = fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
     })
   );
 });

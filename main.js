@@ -1,13 +1,52 @@
 /* ============================================
    EL ROCK DE TODOS LOS DÍAS — main.js
-   Radio Player + Scroll Reveal + Playlist Rotation
+   Radio Player + Scroll Reveal + Playlist Rotation + Menú
    ============================================ */
 
 (function () {
     'use strict';
 
     /* -----------------------------------------------
-       1. ZENO RADIO PLAYER
+       1. MENÚ MÓVIL (hamburguesa)
+    ----------------------------------------------- */
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+
+    if (burger && menu) {
+        const burgerIcon = burger.querySelector('i');
+
+        function toggleMenu(force) {
+            const isOpen = force !== undefined ? force : !menu.classList.contains('active');
+            menu.classList.toggle('active', isOpen);
+            burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            burger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            if (burgerIcon) burgerIcon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        }
+
+        burger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            toggleMenu();
+        });
+
+        menu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () { toggleMenu(false); });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (menu.classList.contains('active') && !menu.contains(e.target) && !burger.contains(e.target)) {
+                toggleMenu(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menu.classList.contains('active')) {
+                toggleMenu(false);
+            }
+        });
+    }
+
+    /* -----------------------------------------------
+       2. ZENO RADIO PLAYER
     ----------------------------------------------- */
     const radioPlayer = document.getElementById('radioPlayer');
     const zenoAudio = document.getElementById('zenoAudio');
@@ -19,22 +58,43 @@
     let isPlaying = false;
     let lastScrollY = 0;
 
+    function setPlayButton(playing) {
+        if (!playPauseBtn) return;
+        playPauseBtn.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+        playPauseBtn.setAttribute('aria-label', playing ? 'Pausar radio' : 'Reproducir radio');
+    }
+
+    function pauseRadio() {
+        if (!zenoAudio) return;
+        zenoAudio.pause();
+        isPlaying = false;
+        setPlayButton(false);
+        radioClearState();
+    }
+
+    // Permite pausar la radio desde otros scripts (p. ej. al abrir una nota)
+    window.erdPauseRadio = function () {
+        if (zenoAudio && !zenoAudio.paused) pauseRadio();
+    };
+
     if (playPauseBtn && zenoAudio) {
         zenoAudio.volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.7;
 
         playPauseBtn.addEventListener('click', function () {
             if (isPlaying) {
-                zenoAudio.pause();
-                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-                isPlaying = false;
+                pauseRadio();
             } else {
                 zenoAudio.load();
-                zenoAudio.play().then(function () {
-                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-                    isPlaying = true;
-                }).catch(function () {
-                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-                });
+                const attempt = zenoAudio.play();
+                if (attempt && attempt.then) {
+                    attempt.then(function () {
+                        isPlaying = true;
+                        setPlayButton(true);
+                    }).catch(function () {
+                        isPlaying = false;
+                        setPlayButton(false);
+                    });
+                }
             }
         });
 
@@ -48,10 +108,9 @@
     if (radioClose && radioPlayer) {
         radioClose.addEventListener('click', function () {
             radioPlayer.classList.add('hidden');
-            if (zenoAudio) {
-                zenoAudio.pause();
-                isPlaying = false;
-            }
+            radioPlayer.classList.remove('player-hidden');
+            pauseRadio();
+            stopNowPlaying();
         });
     }
 
@@ -64,7 +123,8 @@
     window.addEventListener('scroll', function () {
         if (!radioPlayer || radioPlayer.classList.contains('hidden')) return;
         const currentScrollY = window.scrollY;
-        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // No esconder el reproductor mientras la radio está sonando
+        if (!isPlaying && currentScrollY > lastScrollY && currentScrollY > 100) {
             radioPlayer.classList.add('player-hidden');
         } else {
             radioPlayer.classList.remove('player-hidden');
@@ -73,7 +133,7 @@
     }, { passive: true });
 
     /* -----------------------------------------------
-       2. SCROLL REVEAL
+       3. SCROLL REVEAL
     ----------------------------------------------- */
     const revealObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -89,7 +149,7 @@
     });
 
     /* -----------------------------------------------
-       3. PLAYLIST ROTATION (Spotify)
+       4. PLAYLIST ROTATION (Spotify)
     ----------------------------------------------- */
     const playlists = [
         '153Gvei76OaDP0kMY75GQz',
@@ -117,23 +177,20 @@
     }
 
     /* -----------------------------------------------
-       4. MARQUEE PAUSE ON HOVER
-    ----------------------------------------------- */
-    document.querySelectorAll('.marquee-track').forEach(function (track) {
-        track.addEventListener('mouseenter', function () {
-            this.style.animationPlayState = 'paused';
-        });
-        track.addEventListener('mouseleave', function () {
-            this.style.animationPlayState = 'running';
-        });
-    });
-
-    /* -----------------------------------------------
        5. SMOOTH SCROLL FOR ANCHORS
     ----------------------------------------------- */
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (e) {
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (!href || href === '#' || href.length < 2) return;
+
+            let target = null;
+            try {
+                target = document.querySelector(href);
+            } catch (err) {
+                target = null;
+            }
+
             if (target) {
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -181,9 +238,10 @@
 
     /* -----------------------------------------------
        8. LIKES DE NOTAS (Supabase)
------------------------------------------------ */
+       Solo se carga en páginas que tienen el botón.
+    ----------------------------------------------- */
     var mainTag = document.querySelector('script[src*="main.js"]');
-    if (mainTag) {
+    if (mainTag && document.querySelector('.btn-cerrar')) {
         var likesScript = document.createElement('script');
         likesScript.src = new URL('likes.js', mainTag.src).href;
         likesScript.defer = true;
@@ -192,48 +250,64 @@
 
     /* -----------------------------------------------
        9. NOW PLAYING (Zeno)
-       Muestra el tema al aire. El CSS del reproductor
-       vive en styles.css (ya no se inyecta por JS).
-   ----------------------------------------------- */
-    var radioPlayer2 = document.getElementById('radioPlayer');
-    var radioContent = radioPlayer2 ? radioPlayer2.querySelector('.radio-content') : null;
-    var radioLabel = radioPlayer2 ? radioPlayer2.querySelector('.radio-label') : null;
+       El EventSource se abre solo al reproducir y se
+       cierra al cerrar el reproductor.
+    ----------------------------------------------- */
     var nowPlayingEl = null;
-    if (radioContent && radioLabel && !radioPlayer2.querySelector('.radio-now-playing')) {
-        nowPlayingEl = document.createElement('span');
-        nowPlayingEl.className = 'radio-now-playing';
-        nowPlayingEl.id = 'radioNowPlaying';
-        radioContent.insertBefore(nowPlayingEl, radioLabel.nextSibling);
+    if (radioPlayer) {
+        var radioContent = radioPlayer.querySelector('.radio-content');
+        var radioLabel = radioPlayer.querySelector('.radio-label');
+        if (radioContent && radioLabel && !radioPlayer.querySelector('.radio-now-playing')) {
+            nowPlayingEl = document.createElement('span');
+            nowPlayingEl.className = 'radio-now-playing';
+            nowPlayingEl.id = 'radioNowPlaying';
+            radioContent.insertBefore(nowPlayingEl, radioLabel.nextSibling);
+        }
     }
 
-    if (nowPlayingEl && typeof EventSource !== 'undefined') {
+    var zenoSSE = null;
+
+    function startNowPlaying() {
+        if (!nowPlayingEl || zenoSSE || typeof EventSource === 'undefined') return;
         try {
-            var zenoSSE = new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/suqqst6xaq8uv');
+            zenoSSE = new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/suqqst6xaq8uv');
             zenoSSE.addEventListener('message', function (ev) {
                 try {
                     var d = JSON.parse(ev.data);
                     var artist = d.artist || d.artist_name || '';
-                    var track = d.title || d.track || d.song || '';
+                    var track = d.title || d.track || d.song || d.streamTitle || '';
                     if (artist || track) {
                         nowPlayingEl.textContent = artist ? artist + ' \u2014 ' + track : track;
                         nowPlayingEl.style.display = 'inline-block';
                     }
                 } catch (e) {}
             });
-        } catch (e) {}
+        } catch (e) {
+            zenoSSE = null;
+        }
+    }
+
+    function stopNowPlaying() {
+        if (zenoSSE) {
+            zenoSSE.close();
+            zenoSSE = null;
+        }
+        if (nowPlayingEl) {
+            nowPlayingEl.style.display = 'none';
+            nowPlayingEl.textContent = '';
+        }
     }
 
     /* -----------------------------------------------
        10. RADIO CONTINUA ENTRE PÁGINAS
-       Reanuda la transmisión si el usuario estaba
-       escuchando en la página anterior.
-   ----------------------------------------------- */
+       Usa sessionStorage + pagehide para no escribir
+       al disco cada segundo.
+    ----------------------------------------------- */
     var RADIO_STATE_KEY = 'erd_radio_state';
-    var radioHeartbeat = null;
 
     function radioSaveState() {
         try {
-            localStorage.setItem(RADIO_STATE_KEY, JSON.stringify({
+            sessionStorage.setItem(RADIO_STATE_KEY, JSON.stringify({
                 playing: true,
                 vol: zenoAudio ? zenoAudio.volume : 0.7,
                 t: Date.now()
@@ -242,26 +316,27 @@
     }
 
     function radioClearState() {
-        try { localStorage.removeItem(RADIO_STATE_KEY); } catch (e) {}
-        if (radioHeartbeat) {
-            clearInterval(radioHeartbeat);
-            radioHeartbeat = null;
-        }
+        try { sessionStorage.removeItem(RADIO_STATE_KEY); } catch (e) {}
     }
 
     if (zenoAudio && playPauseBtn) {
         zenoAudio.addEventListener('playing', function () {
-            if (radioHeartbeat) clearInterval(radioHeartbeat);
+            isPlaying = true;
+            setPlayButton(true);
             radioSaveState();
-            radioHeartbeat = setInterval(radioSaveState, 1000);
+            startNowPlaying();
         });
 
         zenoAudio.addEventListener('pause', radioClearState);
         zenoAudio.addEventListener('error', radioClearState);
 
+        window.addEventListener('pagehide', function () {
+            if (isPlaying) radioSaveState();
+        });
+
         var shouldResume = false;
         try {
-            var rawState = localStorage.getItem(RADIO_STATE_KEY);
+            var rawState = sessionStorage.getItem(RADIO_STATE_KEY);
             if (rawState) {
                 var prevState = JSON.parse(rawState);
                 if (prevState && prevState.playing && prevState.t &&
@@ -281,10 +356,11 @@
             if (resumeAttempt && resumeAttempt.then) {
                 resumeAttempt.then(function () {
                     isPlaying = true;
-                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    setPlayButton(true);
                 }).catch(function () {
                     isPlaying = false;
-                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    setPlayButton(false);
+                    radioClearState();
                 });
             }
         }

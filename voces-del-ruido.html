@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELROCK | Voces del Ruido — Entrevistas</title>
+    <meta name="robots" content="noindex, follow">
     <link rel="alternate" type="application/rss+xml" title="Feed RSS de El Rock de todos los Días" href="/feed.xml" />
     <meta name="description" content="Entrevistas a bandas, músicos y protagonistas de la escena independiente mexicana.">
     <meta property="og:title" content="ELROCK | Voces del Ruido">
     <meta property="og:description" content="Entrevistas a bandas y músicos de la escena underground.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://elrockdetodoslosdias.com.mx/voces-del-ruido.html">
-    <meta property="og:image" content="logo-rock.webp">
+    <meta property="og:image" content="https://elrockdetodoslosdias.com.mx/logo-rock-og.jpg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
@@ -258,6 +259,44 @@
 
         /* FOOTER — usa styles.css compartido */
 
+        .voces-proximamente {
+            background: #0f0f0f;
+            border: 1px solid #222;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .voces-proximamente-tag {
+            display: inline-block;
+            background: var(--cyan);
+            color: #000;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            margin-bottom: 20px;
+        }
+
+        .voces-proximamente h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-style: italic;
+            text-transform: uppercase;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .voces-proximamente p {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #8e8e93;
+            max-width: 560px;
+            margin: 0 auto 26px;
+        }
+
         @media (max-width: 900px) {
             .article-grid { grid-template-columns: repeat(2, 1fr); }
         }
@@ -272,14 +311,25 @@
             .article-grid { grid-template-columns: 1fr; gap: 30px; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/voces-del-ruido.html">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
     <nav class="main-nav">
         <a href="index.html" class="logo">
-            <img src="logo-rock.webp" alt="RDT." class="nav-logo-icon">
+            <img src="logo-rock.webp" alt="El Rock de todos los Días - Inicio" class="nav-logo-icon">
         </a>
-        <div class="burger-menu" id="burger"><i class="fas fa-bars"></i></div>
+        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
         <div class="nav-links" id="menu">
             <a href="musica.html">Música</a>
             <a href="escena.html">Escena</a>
@@ -287,7 +337,7 @@
             <a href="cultura.html" style="color: var(--amber);">Cultura</a>
             <a href="pantallas.html">Pantallas</a>
             <a href="toyrockeando.html">Toy Rockeando</a>
-            <a href="voces-del-ruido.html" style="color: var(--cyan);">Voces del Ruido</a>
+            <a href="voces-del-ruido.html" class="active" style="color: var(--cyan);">Voces del Ruido</a>
             <a href="nosotros.html">Nosotros</a>
         </div>
     </nav>
@@ -302,8 +352,8 @@
                 <p>Detrás de cada riff hay una historia. Aquí le damos micrófono a las bandas que están moviendo la escena. Sin filtros, sin guiones, sin permiso.</p>
             </div>
             <div class="voces-btns">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7JPodMDp26teohjaVLyUp_VUP4Fc6bRMSdxEtLiBAqlr_Jg/viewform" target="_blank" class="btn-voces btn-voces-filled">Solicitar Entrevista</a>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhoaPAl3rnbkPYtoEvUBs8gp0GNR0GMY5lxlljw1ZVjuEIow/viewform?pli=1" target="_blank" class="btn-voces btn-voces-outline">Mandar Estreno</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7JPodMDp26teohjaVLyUp_VUP4Fc6bRMSdxEtLiBAqlr_Jg/viewform" target="_blank" class="btn-voces btn-voces-filled" rel="noopener noreferrer">Solicitar Entrevista</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhoaPAl3rnbkPYtoEvUBs8gp0GNR0GMY5lxlljw1ZVjuEIow/viewform?pli=1" target="_blank" class="btn-voces btn-voces-outline" rel="noopener noreferrer">Mandar Estreno</a>
             </div>
         </div>
     </section>
@@ -312,47 +362,13 @@
     <main class="archive-container">
         <div class="section-header-bar">
             <h3>ENTREVISTAS</h3>
-            <a href="#" style="font-family:'Space Mono'; font-size:10px; color:#555; text-decoration:none;">VER TODO +</a>
         </div>
 
-        <div class="article-grid">
-            <!-- REEMPLAZA CON ENTREVISTAS REALES -->
-            <a href="#" class="article-card">
-                <div class="card-image"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Entrevista" loading="lazy"></div>
-                <span class="card-tag">ENTREVISTA //</span>
-                <h2 class="card-title">NOMBRE DE LA BANDA: "Título de la entrevista"</h2>
-                <p class="card-excerpt">Breve extracto de la conversación con la banda sobre su nuevo disco, su proceso creativo o lo que sea.</p>
-            </a>
-            <a href="#" class="article-card">
-                <div class="card-image"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800" alt="Entrevista" loading="lazy"></div>
-                <span class="card-tag">ENTREVISTA //</span>
-                <h2 class="card-title">OTRO ARTISTA: "Conversaciones desde el under"</h2>
-                <p class="card-excerpt">El músico habla sobre sus influencias, la escena local y lo que viene en su carrera.</p>
-            </a>
-            <a href="#" class="article-card">
-                <div class="card-image"><img src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=800" alt="Entrevista" loading="lazy"></div>
-                <span class="card-tag">ENTREVISTA //</span>
-                <h2 class="card-title">LA BANDA NUEVA: "Ruidos que vienen del sur"</h2>
-                <p class="card-excerpt">Tres amigos, un sótano y un demo que cambió todo. La historia detrás del primer disco.</p>
-            </a>
-            <a href="#" class="article-card">
-                <div class="card-image"><img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800" alt="Entrevista" loading="lazy"></div>
-                <span class="card-tag">ENTREVISTA //</span>
-                <h2 class="card-title">PRODUCER XYZ: "El sonido que nadie espera"</h2>
-                <p class="card-excerpt">El productor detrás de los discos que están definiendo el rock mexicano actual.</p>
-            </a>
-            <a href="#" class="article-card">
-                <div class="card-image"><img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800" alt="Entrevista" loading="lazy"></div>
-                <span class="card-tag">ENTREVISTA //</span>
-                <h2 class="card-title">FESTIVAL LOCAL: "Más que música, comunidad"</h2>
-                <p class="card-excerpt">Los organizadores del festival más undercut de la CDMX cuentan cómo lo armaron desde cero.</p>
-            </a>
-            <a href="#" class="article-card">
-                <div class="card-image"><img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800" alt="Entrevista" loading="lazy"></div>
-                <span class="card-tag">ENTREVISTA //</span>
-                <h2 class="card-title">LA VOZ NUEVA: "Canciones que duelen bonito"</h2>
-                <p class="card-excerpt">La cantautora que está rompiendo esquemas con su propuesta de rock alternativo introspectivo.</p>
-            </a>
+        <div class="voces-proximamente">
+            <span class="voces-proximamente-tag">Próximamente // Primera temporada</span>
+            <h2>Estamos grabando las primeras entrevistas.</h2>
+            <p>Voces del Ruido abre micrófono a bandas y proyectos de la escena independiente. Si tienes algo que contar, solicita tu entrevista y te contactamos.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc7JPodMDp26teohjaVLyUp_VUP4Fc6bRMSdxEtLiBAqlr_Jg/viewform" target="_blank" rel="noopener noreferrer" class="btn-voces btn-voces-filled">Solicitar Entrevista</a>
         </div>
     </main>
 
@@ -361,14 +377,14 @@
             <div class="footer-column">
                 <h5 class="f-title">SOCIAL</h5>
                 <div class="f-links-list">
-                    <a href="https://www.instagram.com/elrockdetodoslosdias/" target="_blank"><i class="fab fa-instagram"></i> INSTAGRAM</a>
-                    <a href="https://www.facebook.com/ElRockdetodoslosDias" target="_blank"><i class="fab fa-facebook-f"></i> FACEBOOK</a>
-                    <a href="https://twitter.com/ElRockde" target="_blank"><i class="fab fa-x-twitter"></i> TWITTER / X</a>
-                    <a href="https://www.tiktok.com/@elrockdetodoslosdias" target="_blank"><i class="fab fa-tiktok"></i> TIKTOK</a>
+                    <a href="https://www.instagram.com/elrockdetodoslosdias/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> INSTAGRAM</a>
+                    <a href="https://www.facebook.com/ElRockdetodoslosDias" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> FACEBOOK</a>
+                    <a href="https://twitter.com/ElRockde" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> TWITTER / X</a>
+                    <a href="https://www.tiktok.com/@elrockdetodoslosdias" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i> TIKTOK</a>
                 </div>
                 <h5 class="f-title" style="margin-top:30px;">CONTACTO DIRECTO</h5>
                 <div class="f-contact-links">
-                    <a href="https://wa.me/525519204557" target="_blank"><i class="fab fa-whatsapp"></i> 55 1920 4557</a>
+                    <a href="https://wa.me/525519204557" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> 55 1920 4557</a>
                     <a href="mailto:elrockdetodoslosdias@gmail.com"><i class="far fa-envelope"></i> elrockdetodoslosdias@gmail.com</a>
                     <a href="mailto:prensa@elrockdetodoslosdias.com.mx"><i class="far fa-envelope"></i> prensa@elrockdetodoslosdias.com.mx</a>
                 </div>
@@ -391,9 +407,9 @@
                 </div>
                 <h5 class="f-title" style="margin-top:30px;">COMUNIDAD</h5>
                 <div class="f-links-list">
-                    <a href="https://discord.gg/Ey7sdqwDaW" target="_blank"><i class="fab fa-discord"></i> DISCORD</a>
-                    <a href="https://www.twitch.tv/elrockdetodoslosdias" target="_blank"><i class="fab fa-twitch"></i> TWITCH</a>
-                    <a href="#" target="_blank"><i class="fab fa-youtube"></i> YOUTUBE</a>
+                    <a href="https://discord.gg/Ey7sdqwDaW" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i> DISCORD</a>
+                    <a href="https://www.twitch.tv/elrockdetodoslosdias" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitch"></i> TWITCH</a>
+                    <a href="https://www.youtube.com/@elrockdetodoslosdias971/featured" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> YOUTUBE</a>
                 </div>
             </div>
         </div>
@@ -406,41 +422,28 @@
 
     <!-- RADIO PLAYER -->
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
     <script src="main.js"></script>
 
-    <script>
-    const burger = document.getElementById('burger');
-    const menu = document.getElementById('menu');
-    if (burger && menu) {
-        const icon = burger.querySelector('i');
-        function toggleMenu(open) {
-            const isOpen = open !== undefined ? open : !menu.classList.contains('active');
-            menu.classList.toggle('active', isOpen);
-            if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-        }
-        burger.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
-        menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => toggleMenu(false)));
-        document.addEventListener('click', (e) => {
-            if (menu.classList.contains('active') && !menu.contains(e.target) && e.target !== burger) toggleMenu(false);
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menu.classList.contains('active')) toggleMenu(false);
-        });
-    }
-    </script>
 
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

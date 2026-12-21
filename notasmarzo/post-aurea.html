@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
     <link rel="apple-touch-icon" href="../favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Y REDES SOCIALES -->
     <title>ESCENA NACIONAL | Áurea: La antítesis de San Valentín</title>
@@ -146,6 +155,15 @@
             .post-title { font-size: 2.8rem; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/notasmarzo/post-aurea.html">
+    <!-- TWITTER CARDS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ÁUREA - Volver a Comenzar [EL ROCK DE TODOS LOS DÍAS]">
+    <meta name="twitter:description" content="Nostalgia madura y pop alternativo desde Tulancingo. ¡Ya disponible en plataformas!">
+    <meta name="twitter:image" content="https://elrockdetodoslosdias.com.mx/aurea-portada.jpg">
+    <meta name="twitter:site" content="@ElRockde">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -204,9 +222,9 @@
                 <div class="share-container">
                     <div class="share-title">COMPARTIR ARCHIVO:</div>
                     <div class="share-buttons">
-                        <a href="https://www.facebook.com/sharer/sharer.php?u=https://elrockdetodoslosdias.com.mx/post-aurea.html" target="_blank" class="share-btn">FACEBOOK</a>
-                        <a href="https://twitter.com/intent/tweet?url=https://elrockdetodoslosdias.com.mx/post-aurea.html" target="_blank" class="share-btn">X (TWITTER)</a>
-                        <a href="https://api.whatsapp.com/send?text=La%20antítesis%20de%20San%20Valentín%20por%20Áurea:%20https://elrockdetodoslosdias.com.mx/post-aurea.html" target="_blank" class="share-btn">WHATSAPP</a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=https://elrockdetodoslosdias.com.mx/post-aurea.html" target="_blank" class="share-btn" rel="noopener noreferrer">FACEBOOK</a>
+                        <a href="https://twitter.com/intent/tweet?url=https://elrockdetodoslosdias.com.mx/post-aurea.html" target="_blank" class="share-btn" rel="noopener noreferrer">X (TWITTER)</a>
+                        <a href="https://api.whatsapp.com/send?text=La%20antítesis%20de%20San%20Valentín%20por%20Áurea:%20https://elrockdetodoslosdias.com.mx/post-aurea.html" target="_blank" class="share-btn" rel="noopener noreferrer">WHATSAPP</a>
                     </div>
                 </div>
             </div>
@@ -236,6 +254,14 @@
     <div class="view-counter" style="text-align:center; padding:20px 0; font-family:'Space Mono'; font-size:11px; color:#888;"><i class="fas fa-eye"></i> <span id="view-counter">...</span></div>
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 
 </html>

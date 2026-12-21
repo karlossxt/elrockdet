@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
     <title>Aviso de privacidad | El Rock de todos los Días</title>
     <meta name="description" content="Conoce cómo El Rock de todos los Días trata los datos enviados para estrenos y entrevistas.">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -17,6 +25,9 @@
         .privacy-page li { margin-bottom: 8px; }
         .privacy-back { display: inline-block; margin-bottom: 36px; }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/aviso-de-privacidad.html">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
     <main class="privacy-page">
@@ -45,5 +56,12 @@
         <h2>Cambios al aviso</h2>
         <p>Publicaremos cualquier cambio a este aviso en esta misma página. Última actualización: 27 de septiembre de 2026.</p>
     </main>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

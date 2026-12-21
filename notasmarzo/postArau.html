@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
     <link rel="apple-touch-icon" href="../favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AGENDA | Sergio Arau: Embotellado de Origen [MULTIFORO ALICIA]</title>
     <meta property="article:published_time" content="2026-03-01">
 
@@ -184,6 +193,10 @@
         .view-counter i { font-size: 13px; }
         #view-counter { color: var(--accent); font-weight: 700; }
         </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html">
+    <meta name="description" content="El Guacarrock regresa a su templo. Sergio Arau presenta un show único con invitados como Tito Fuentes y Pascual Reyes.">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -256,9 +269,9 @@
                     </div>
 
                     <div class="share-btns">
-                        <a href="https://wa.me/?text=Sergio Arau en el Alicia - Embotellado de Origen: https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.facebook.com/sharer/sharer.php?u=https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://twitter.com/intent/tweet?text=SERGIO ARAU - Embotellado de Origen 2026&url=https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://wa.me/?text=Sergio Arau en el Alicia - Embotellado de Origen: https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/intent/tweet?text=SERGIO ARAU - Embotellado de Origen 2026&url=https://elrockdetodoslosdias.com.mx/notasmarzo/postArau.html" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
                     </div>
                 </div>
             </div>
@@ -284,5 +297,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

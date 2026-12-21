@@ -3,7 +3,7 @@
   <!-- PORTADA -->
   <url>
     <loc>https://elrockdetodoslosdias.com.mx/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -1008,12 +1008,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elrockdetodoslosdias.com.mx/voces-del-ruido.html</loc>
-    <lastmod>2026-08-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://elrockdetodoslosdias.com.mx/we-missed-ourselve.html</loc>
     <lastmod>2026-08-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -1283,5 +1277,107 @@
     <lastmod>2021-07-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notas2021/post-avandaro-1971.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/post1976DiezDiscosCincuentaAnos.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postEstrenosDiciembre2026.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postFakirComoPerro.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postKintoSolDiasFrios.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postMalcriadaMienteme.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postRocoPachukotePielDeObsidiana.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postRodrigoDlMoralEveline.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postSheNoMoreAnnaFiori.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postVikingosDelNorteMinigira.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasdiciembre/postXimboFlowPantera.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasnoviembre/postDapuntobeat.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasnoviembre/postElPalomar.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasnoviembre/postEstrenos2daSemanaNoviembre.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasnoviembre/postLizards.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasnoviembre/postViolettaTorres.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elrockdetodoslosdias.com.mx/notasseptiembre/postPremiosMetalKalani2026.html</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

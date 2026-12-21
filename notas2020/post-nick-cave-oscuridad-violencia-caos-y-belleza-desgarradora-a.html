@@ -425,6 +425,8 @@
             .meta-info { font-size: 9px; }
         }
     </style>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -477,7 +479,7 @@
 
                 <ul><li>Wings of Desire de Wim Wenders (1987)</li><li> Ghosts… of the Civil Dead de John Hillcoat (1988)</li><li> Johnny Suede de Tom DiCillo (1991)</li><li> El Asesinato de Jesse James por el cobarde Robert Ford de Andrew Dominik (2007)</li><li> 20,000 Days on Earth de Iain Forsyth y Jane Pollard (2014)</li><li> One More Time with Feeling, trabajando nuevamente con su compatriota Andrew Dominik (2016).</li></ul>
 
-                <p>¿Qué le faltará por hacer al roquero australiano luego de pasar por la música, la literatura y hasta colaboraciones en películas?, simplemente hablar de Nick Cave es hablar de uno de los artistas más prolíficos y polifacéticos de nuestro tiempo y es que no sólo forma parte de un grupo de música ( Nick Cave &amp; The Bad Seeds, Grinderman) sino que también consigue encontrar una manera para sorprender e interactuar con su público ya que se ha destapado con otra ingeniosa y suculenta propuesta: un sitio web estático pero de fondo 100% interactivo. The Red Hand Files es como se titula un site ( <a href="https://www.theredhandfiles.com/" target="_blank" rel="noopener"><a href="https://www.theredhandfiles.com/" target="_blank" rel="noopener">https://www.theredhandfiles.com/</a></a> ) concebido por Cave para contestar directamente las preguntas que le vayan realizando los fans. Así que ya saben: toca dar rienda suelta a nuestra curiosidad e imaginación, que la posibilidad de recibir un buen mensaje inbox firmado con las siglas N.C pinta de lo más emocionante.</p>
+                <p>¿Qué le faltará por hacer al roquero australiano luego de pasar por la música, la literatura y hasta colaboraciones en películas?, simplemente hablar de Nick Cave es hablar de uno de los artistas más prolíficos y polifacéticos de nuestro tiempo y es que no sólo forma parte de un grupo de música ( Nick Cave &amp; The Bad Seeds, Grinderman) sino que también consigue encontrar una manera para sorprender e interactuar con su público ya que se ha destapado con otra ingeniosa y suculenta propuesta: un sitio web estático pero de fondo 100% interactivo. The Red Hand Files es como se titula un site ( <a href="https://www.theredhandfiles.com/" target="_blank" rel="noopener noreferrer"><a href="https://www.theredhandfiles.com/" target="_blank" rel="noopener noreferrer">https://www.theredhandfiles.com/</a></a> ) concebido por Cave para contestar directamente las preguntas que le vayan realizando los fans. Así que ya saben: toca dar rienda suelta a nuestra curiosidad e imaginación, que la posibilidad de recibir un buen mensaje inbox firmado con las siglas N.C pinta de lo más emocionante.</p>
 
                 <p>Para concluir este pequeño homenaje a su vida artística, destacaré algunas de sus canciones de toda su carrera musical para que te adentres a sus historias llenas de oscuridad, violencia, caos, y belleza desgarradora a lo sublime.</p>
 
@@ -663,21 +665,29 @@
     </div>
 
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

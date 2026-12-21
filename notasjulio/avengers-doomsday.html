@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <title>BYTEMOS | Doctor Doom llega al MCU - Avengers: Doomsday</title>
 
     <meta name="description" content="Marvel libera el primer trÃ¡iler de Avengers: Doomsday y rompe Internet. Robert Downey Jr. regresa como Doctor Doom en el inicio del desenlace de la Saga del Multiverso.">
@@ -119,6 +128,8 @@
 
         @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
     </style>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -261,5 +272,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

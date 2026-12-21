@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="ELROCK | Kartis Qatar: Insomnia y el Rock Tumbado">
     <meta property="og:description" content="ELROCK | Kartis Qatar: Insomnia y el Rock Tumbado">
     <meta property="og:type" content="article">
@@ -131,6 +139,10 @@
             .meta-info { flex-direction: column; gap: 10px; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/kartis.html">
+    <meta name="description" content="ELROCK | Kartis Qatar: Insomnia y el Rock Tumbado">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -182,10 +194,10 @@
             <p>La banda continuará lanzando sencillos a lo largo del año, detallando un sonido con pinceladas de hip hop y electrónica que promete un nuevo panorama para tus oídos. Sigue su pista en todas sus redes oficiales.</p>
 
             <div class="social-grid">
-                <a href="https://www.facebook.com/KartisQatar" class="social-btn" target="_blank">Facebook</a>
-                <a href="https://www.instagram.com/kartisqatar" class="social-btn" target="_blank">Instagram</a>
-                <a href="https://www.tiktok.com/@kartisqatar" class="social-btn" target="_blank">TikTok</a>
-                <a href="https://www.kartisqatar.com" class="social-btn" target="_blank">Web Oficial</a>
+                <a href="https://www.facebook.com/KartisQatar" class="social-btn" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.instagram.com/kartisqatar" class="social-btn" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.tiktok.com/@kartisqatar" class="social-btn" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="https://www.kartisqatar.com" class="social-btn" target="_blank" rel="noopener noreferrer">Web Oficial</a>
             </div>
         </div>
 
@@ -198,5 +210,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

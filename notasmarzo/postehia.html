@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
     <link rel="apple-touch-icon" href="../favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Y REDES SOCIALES -->
     <title>EXPEDIENTE | EVERYTHING HERE IS ALIVE: Música multidimensional</title>
@@ -94,6 +103,9 @@
         .btn-link { width: 100%; background: white; border: none; padding: 12px; font-family: 'Space Mono'; font-weight: 900; cursor: pointer; color: black; text-transform: uppercase; text-decoration: none; text-align: center; font-size: 12px; }
         .btn-link:hover { background: var(--acid-green); }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/notasmarzo/postehia.html">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -204,8 +216,8 @@
                 </div>
                 
                 <div class="footer-links">
-                    <a href="https://fanlink.tv/listenehia?" target="_blank" class="btn-link" style="background: var(--acid-green);">ESCUCHAR ÁLBUM</a>
-                    <a href="https://www.instagram.com/everythinghereisalive" target="_blank" class="btn-link">INSTAGRAM</a>
+                    <a href="https://fanlink.tv/listenehia?" target="_blank" class="btn-link" style="background: var(--acid-green);" rel="noopener noreferrer">ESCUCHAR ÁLBUM</a>
+                    <a href="https://www.instagram.com/everythinghereisalive" target="_blank" class="btn-link" rel="noopener noreferrer">INSTAGRAM</a>
                     <a href="https://www.youtube.com/watch?v=TwjI_XxHARU" class="btn-link">YOUTUBE</a>
                 </div>
                 
@@ -244,5 +256,13 @@
     <div class="view-counter" style="text-align:center; padding:20px 0; font-family:'Space Mono'; font-size:11px; color:#888;"><i class="fas fa-eye"></i> <span id="view-counter">...</span></div>
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

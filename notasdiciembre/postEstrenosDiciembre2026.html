@@ -501,6 +501,8 @@
             color: #fff; background: rgba(0, 0, 0, 0.75); padding: 4px 8px;
         }
 </style>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -515,7 +517,7 @@
             </header>
 
             <div class="img-post">
-                <img src="estrenos-diciembre-2026.jpg" alt="Estrenos de diciembre 2026" loading="lazy">
+                <img src="estrenos-diciembre-2026.webp" alt="Estrenos de diciembre 2026" loading="lazy">
                 <div class="img-label">PORTADA: EL ROCK DE TODOS LOS DÍAS</div>
             </div>
 
@@ -534,7 +536,7 @@
                     <h3>ATERCIOPELADOS: <em>La Pipa de La Paz – 30 Años</em></h3>
                     <p>Siete canciones que revisitan el disco que produjo Phil Manzanera en 1996, con Enrique Bunbury, Manuel Medrano, Puerto Candelaria y La Muchacha. El homenaje llegó el 10 de diciembre y vuelve a poner sobre la mesa uno de los discos que cambiaron la conversación del rock latinoamericano.</p>
                     <div class="release-links">
-                        <a href="https://orcd.co/lapipadelapazep" target="_blank" rel="noopener"><i class="fas fa-headphones"></i> Escuchar el álbum</a>
+                        <a href="https://orcd.co/lapipadelapazep" target="_blank" rel="noopener noreferrer"><i class="fas fa-headphones"></i> Escuchar el álbum</a>
                     </div>
                 </div>
                 <div class="release-item">
@@ -542,7 +544,7 @@
                     <h3>MASTODON: <em>«Supernaut»</em></h3>
                     <p>Su versión de estudio del clásico de Black Sabbath, en homenaje a Ozzy Osbourne, que ese día habría cumplido 78 años. Salió el 3 de diciembre y tendrá un 7" en vinilo en marzo de 2027.</p>
                     <div class="release-links">
-                        <a href="https://i.mastodonrocks.com/supernaut" target="_blank" rel="noopener"><i class="fas fa-headphones"></i> Escuchar el sencillo</a>
+                        <a href="https://i.mastodonrocks.com/supernaut" target="_blank" rel="noopener noreferrer"><i class="fas fa-headphones"></i> Escuchar el sencillo</a>
                     </div>
                 </div>
                 <div class="release-item">
@@ -550,7 +552,7 @@
                     <h3>DRÅPSLAG: <em>Kängorna på</em></h3>
                     <p>El debut de la banda sueca de Oi! y punk, con Tomas Jonsson (Anti Cimex) en «Pansarnäven». Salió el 4 de diciembre y llega con esa urgencia de los discos que se graban como si no hubiera mañana.</p>
                     <div class="release-links">
-                        <a href="https://open.spotify.com/album/0HgYsDb6s1a1fku3zEuKrr" target="_blank" rel="noopener"><i class="fab fa-spotify"></i> Escuchar el disco</a>
+                        <a href="https://open.spotify.com/album/0HgYsDb6s1a1fku3zEuKrr" target="_blank" rel="noopener noreferrer"><i class="fab fa-spotify"></i> Escuchar el disco</a>
                     </div>
                 </div>
                 <div class="release-item">
@@ -563,7 +565,7 @@
                         <span class="yt-label">YOUTUBE</span>
                     </div>
                     <div class="release-links">
-                        <a href="https://open.spotify.com/track/0N14jBUZdopAyuWcoQwq7I" target="_blank" rel="noopener"><i class="fab fa-spotify"></i> Escuchar en Spotify</a>
+                        <a href="https://open.spotify.com/track/0N14jBUZdopAyuWcoQwq7I" target="_blank" rel="noopener noreferrer"><i class="fab fa-spotify"></i> Escuchar en Spotify</a>
                     </div>
                 </div>
                 <div class="release-item">
@@ -581,7 +583,7 @@
                     <h3>BURNT WITCH: <em>Burnt Witch</em></h3>
                     <p>Doom y sludge de Tennessee, con riffs de fuzz para fans de Electric Wizard y High on Fire. El disco salió el 23 de noviembre.</p>
                     <div class="release-links">
-                        <a href="https://burntwitch.bandcamp.com/album/burnt-witch" target="_blank" rel="noopener"><i class="fas fa-headphones"></i> Escuchar en Bandcamp</a>
+                        <a href="https://burntwitch.bandcamp.com/album/burnt-witch" target="_blank" rel="noopener noreferrer"><i class="fas fa-headphones"></i> Escuchar en Bandcamp</a>
                     </div>
                 </div>
                 <div class="release-item">
@@ -619,7 +621,7 @@
                     <h3>XIMBO: <em>«Flow Pantera»</em></h3>
                     <p>Boom bap con una pantera como espejo, en los 30 años de trayectoria de la rapera. Salió el 26 de noviembre.</p>
                     <div class="release-links">
-                        <a href="https://onerpm.link/flow_pantera" target="_blank" rel="noopener"><i class="fas fa-headphones"></i> Escuchar el sencillo</a>
+                        <a href="https://onerpm.link/flow_pantera" target="_blank" rel="noopener noreferrer"><i class="fas fa-headphones"></i> Escuchar el sencillo</a>
                     </div>
                 </div>
                 <p><strong>En reserva:</strong> Ghost Pipe (<em>The Awakening</em>), Conjunto Tropídelico, Kinto Sol (<em>Días Fríos</em>), Ashes Reign y 85 Segundos para el Fin del Mundo.</p>
@@ -703,16 +705,16 @@
     </div>
 
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
@@ -744,5 +746,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

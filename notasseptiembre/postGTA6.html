@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+
     <title>BYTEMOS | GTA 6: ¿Podrá superar una década de expectativa?</title>
 
     <!-- SEO Básico -->
@@ -182,6 +191,8 @@
         "inLanguage": "es-MX"
     }
     </script>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -264,11 +275,11 @@
                     <div class="references">
                         <h4>Fuentes</h4>
                         <p>
-                            [1] Rockstar Newswire — <a href="https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026" target="_blank" rel="noopener">Launch date announcement</a><br>
-                            [2] En Perspectiva — <a href="https://enperspectiva.uy/en-perspectiva-programa/el-furor-por-el-videojuego-gta-vi-por-que-la-saga-mantiene-su-vigencia-desde-hace-mas-de-dos-decadas-y-genera-tanta-expectativa-con-nacho-martinez-creador-de-contenido-de-videojuegos-y-tecnol/" target="_blank" rel="noopener">El furor por GTA VI</a><br>
-                            [3] MeriStation / AS — <a href="https://as.com/meristation/noticias/3-detalles-clave-de-gta-6-que-se-revelaron-despues-de-su-presentacion-f202609-n/" target="_blank" rel="noopener">3 detalles clave de GTA 6</a><br>
-                            [4] El País — <a href="https://elpais.com/cultura/2026-08-27/el-pais-accede-en-exclusiva-a-gta-vi-de-la-mano-de-sus-creadores-primeras-impresiones-del-videojuego-mas-esperado-de-la-historia.html" target="_blank" rel="noopener">Primeras impresiones en exclusiva</a><br>
-                            [5] Xataka — <a href="https://www.xataka.com/videojuegos/hemos-visto-casi-27-minutos-gta-vi-ambicion-rockstar-este-juego-empieza-a-entenderse-verdad" target="_blank" rel="noopener">Hemos visto 27 minutos de GTA VI</a>
+                            [1] Rockstar Newswire — <a href="https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026" target="_blank" rel="noopener noreferrer">Launch date announcement</a><br>
+                            [2] En Perspectiva — <a href="https://enperspectiva.uy/en-perspectiva-programa/el-furor-por-el-videojuego-gta-vi-por-que-la-saga-mantiene-su-vigencia-desde-hace-mas-de-dos-decadas-y-genera-tanta-expectativa-con-nacho-martinez-creador-de-contenido-de-videojuegos-y-tecnol/" target="_blank" rel="noopener noreferrer">El furor por GTA VI</a><br>
+                            [3] MeriStation / AS — <a href="https://as.com/meristation/noticias/3-detalles-clave-de-gta-6-que-se-revelaron-despues-de-su-presentacion-f202609-n/" target="_blank" rel="noopener noreferrer">3 detalles clave de GTA 6</a><br>
+                            [4] El País — <a href="https://elpais.com/cultura/2026-08-27/el-pais-accede-en-exclusiva-a-gta-vi-de-la-mano-de-sus-creadores-primeras-impresiones-del-videojuego-mas-esperado-de-la-historia.html" target="_blank" rel="noopener noreferrer">Primeras impresiones en exclusiva</a><br>
+                            [5] Xataka — <a href="https://www.xataka.com/videojuegos/hemos-visto-casi-27-minutos-gta-vi-ambicion-rockstar-este-juego-empieza-a-entenderse-verdad" target="_blank" rel="noopener noreferrer">Hemos visto 27 minutos de GTA VI</a>
                         </p>
                     </div>
                 </div>
@@ -343,20 +354,28 @@
     </article>
 
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
             <input class="radio-volume" type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

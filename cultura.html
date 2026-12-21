@@ -10,7 +10,7 @@
     <meta property="og:description" content="Cultura, letras y antropología del rock.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://elrockdetodoslosdias.com.mx/cultura.html">
-    <meta property="og:image" content="logo-rock.webp">
+    <meta property="og:image" content="https://elrockdetodoslosdias.com.mx/logo-rock-og.jpg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
@@ -52,18 +52,29 @@
             .card-image { height: 220px; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/cultura.html">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
     <nav class="main-nav">
         <a href="index.html" class="logo">
-            <img src="logo-rock.webp" alt="RDT." class="nav-logo-icon">
+            <img src="logo-rock.webp" alt="El Rock de todos los Días - Inicio" class="nav-logo-icon">
         </a>
-        <div class="burger-menu" id="burger"><i class="fas fa-bars"></i></div>
+        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
         <div class="nav-links" id="menu">
             <a href="musica.html">Música</a>
             <a href="escena.html">Escena</a>
             <a href="bytemos.html" style="color: var(--green);">BYTEMOS</a>
-            <a href="cultura.html" style="color: var(--amber);">Cultura</a>
+            <a href="cultura.html" class="active" style="color: var(--amber);">Cultura</a>
             <a href="pantallas.html">Pantallas</a>
             <a href="toyrockeando.html">Toy Rockeando</a>
             <a href="voces-del-ruido.html" style="color: var(--cyan);">Voces del Ruido</a>
@@ -112,14 +123,14 @@
             <div class="footer-column">
                 <h5 class="f-title">SOCIAL</h5>
                 <div class="f-links-list">
-                    <a href="https://www.instagram.com/elrockdetodoslosdias/" target="_blank"><i class="fab fa-instagram"></i> INSTAGRAM</a>
-                    <a href="https://www.facebook.com/ElRockdetodoslosDias" target="_blank"><i class="fab fa-facebook-f"></i> FACEBOOK</a>
-                    <a href="https://twitter.com/ElRockde" target="_blank"><i class="fab fa-x-twitter"></i> TWITTER / X</a>
-                    <a href="https://www.tiktok.com/@elrockdetodoslosdias" target="_blank"><i class="fab fa-tiktok"></i> TIKTOK</a>
+                    <a href="https://www.instagram.com/elrockdetodoslosdias/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> INSTAGRAM</a>
+                    <a href="https://www.facebook.com/ElRockdetodoslosDias" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> FACEBOOK</a>
+                    <a href="https://twitter.com/ElRockde" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> TWITTER / X</a>
+                    <a href="https://www.tiktok.com/@elrockdetodoslosdias" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i> TIKTOK</a>
                 </div>
                 <h5 class="f-title" style="margin-top:30px;">CONTACTO DIRECTO</h5>
                 <div class="f-contact-links">
-                    <a href="https://wa.me/525519204557" target="_blank"><i class="fab fa-whatsapp"></i> 55 1920 4557</a>
+                    <a href="https://wa.me/525519204557" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> 55 1920 4557</a>
                     <a href="mailto:elrockdetodoslosdias@gmail.com"><i class="far fa-envelope"></i> elrockdetodoslosdias@gmail.com</a>
                     <a href="mailto:prensa@elrockdetodoslosdias.com.mx"><i class="far fa-envelope"></i> prensa@elrockdetodoslosdias.com.mx</a>
                 </div>
@@ -142,9 +153,9 @@
                 </div>
                 <h5 class="f-title" style="margin-top:30px;">COMUNIDAD</h5>
                 <div class="f-links-list">
-                    <a href="https://discord.gg/Ey7sdqwDaW" target="_blank"><i class="fab fa-discord"></i> DISCORD</a>
-                    <a href="https://www.twitch.tv/elrockdetodoslosdias" target="_blank"><i class="fab fa-twitch"></i> TWITCH</a>
-                    <a href="#" target="_blank"><i class="fab fa-youtube"></i> YOUTUBE</a>
+                    <a href="https://discord.gg/Ey7sdqwDaW" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i> DISCORD</a>
+                    <a href="https://www.twitch.tv/elrockdetodoslosdias" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitch"></i> TWITCH</a>
+                    <a href="https://www.youtube.com/@elrockdetodoslosdias971/featured" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> YOUTUBE</a>
                 </div>
             </div>
         </div>
@@ -157,39 +168,26 @@
 
     <!-- RADIO PLAYER -->
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
-    <script>
-    const burger = document.getElementById('burger');
-    const menu = document.getElementById('menu');
-    if (burger && menu) {
-        const icon = burger.querySelector('i');
-        function toggleMenu(open) {
-            const isOpen = open !== undefined ? open : !menu.classList.contains('active');
-            menu.classList.toggle('active', isOpen);
-            if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-        }
-        burger.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
-        menu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => toggleMenu(false)));
-        document.addEventListener('click', (e) => {
-            if (menu.classList.contains('active') && !menu.contains(e.target) && e.target !== burger) toggleMenu(false);
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menu.classList.contains('active')) toggleMenu(false);
-        });
-    }
-    </script>
     <script src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

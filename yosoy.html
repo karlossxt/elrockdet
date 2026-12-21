@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3H9PZRVX86"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3H9PZRVX86');
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" href="favicon-180.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="ELROCK | Zënn: Yo Soy - El Despertar del Ser">
     <meta property="og:description" content="ELROCK | Zënn: Yo Soy - El Despertar del Ser">
     <meta property="og:type" content="article">
@@ -135,6 +143,10 @@
             .spiritual-section h2 { font-size: 2rem; }
         }
     </style>
+    <link rel="canonical" href="https://elrockdetodoslosdias.com.mx/yosoy.html">
+    <meta name="description" content="ELROCK | Zënn: Yo Soy - El Despertar del Ser">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -177,7 +189,7 @@
                 <p style="margin-top:20px; border:none;">“Reconocer que no somos lo que pensamos o lo que otros creen de nosotros. De niños es más fácil conectar con nuestro ser verdadero; eso es lo que quisimos reflejar en este vídeo”.</p>
             </section>
 
-            <a href="https://www.youtube.com/watch?v=DkKzsC5K_uo" class="video-cta" target="_blank">VER VIDEOCLIP OFICIAL</a>
+            <a href="https://www.youtube.com/watch?v=DkKzsC5K_uo" class="video-cta" target="_blank" rel="noopener noreferrer">VER VIDEOCLIP OFICIAL</a>
         </div>
 
         <footer class="post-footer">
@@ -189,5 +201,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>

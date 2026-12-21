@@ -425,6 +425,8 @@
             .meta-info { font-size: 9px; }
         }
     </style>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -455,7 +457,7 @@
 
                 <p><strong>INTROTYL </strong>están de regreso, más imparables que nunca. La contundente agrupación de metal extremo vuelve recargada de poder, lista para desplegar toda su furia en un Live Session imperdible.</p>
 
-                <p>El próximo 7 de mayo, a partir de las 20 hs de México/Colombia/Perú, 21 hs de Chile/Venezuela/Bolivia y 22 hs de Argentina/Uruguay, la banda presentará su show livestream en el marco del ciclo de conciertos virtuales organizado por el <strong>México Metal Fest</strong>. El mismo podrá verse <a href="https://www.youtube.com/channel/UC1wAAvrvdpTqSaKMauHKOUQ" target="_blank" rel="noopener"><strong>aquí</strong></a>.<br></p>
+                <p>El próximo 7 de mayo, a partir de las 20 hs de México/Colombia/Perú, 21 hs de Chile/Venezuela/Bolivia y 22 hs de Argentina/Uruguay, la banda presentará su show livestream en el marco del ciclo de conciertos virtuales organizado por el <strong>México Metal Fest</strong>. El mismo podrá verse <a href="https://www.youtube.com/channel/UC1wAAvrvdpTqSaKMauHKOUQ" target="_blank" rel="noopener noreferrer"><strong>aquí</strong></a>.<br></p>
 
                 <p><strong>La banda comenta lo siguiente sobre el concierto:</strong><br><br><em>"Esperen una combinación de canciones de todas las etapas de Introtyl, desde el Inside of violence hasta el VMBRA. ¡Estamos muy contentas de presentarles el estreno de nuestro single "Abyss" que muy pronto escucharán en nuestro próximo LP "ADFECTUS", que estará disponible en Concreto Records! ¡Puro pinche mexa power!</em><br><br>Sin dudas será un recital para el recuerdo, que también oficiará como un punto de inflexión trascendental para <strong>INTROTYL</strong>, puesto que será la antesala al lanzamiento de su nuevo álbum de estudio, el cual promete ser uno de los lanzamientos latinoamericanos más contundentes del 2021.</p>
 
@@ -543,21 +545,29 @@
     </div>
 
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>

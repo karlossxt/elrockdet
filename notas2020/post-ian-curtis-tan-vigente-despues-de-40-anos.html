@@ -425,6 +425,8 @@
             .meta-info { font-size: 9px; }
         }
     </style>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#df2525">
 </head>
 <body>
 
@@ -466,11 +468,11 @@
 
                 <p><strong>Summers y Morris</strong> dos de sus compañeros que le sobreviven harán honor a su nombre en un homenaje en línea, una noche para recordad viejos momentos del legado de <strong>Curtis </strong>donde se les sumará <em>Brandon Flower (the Killers), Elbow, The Loterry Winners y Kodaline, </em>el dinero recaudado será donado a un hospital de salud mental en su natal Manchester.</p>
 
-                <p><a href="https://twitter.com/joydivision/status/1262322035562180608?s=20" target="_blank" rel="noopener">Ver publicación en X ↗</a></p>
+                <p><a href="https://twitter.com/joydivision/status/1262322035562180608?s=20" target="_blank" rel="noopener noreferrer">Ver publicación en X ↗</a></p>
 
-                <p>Peter Hook por su parte hace poco hablo de su sentir de culpa por la muerte de su amigo, y como los fans fueron duros después de formar<strong> New Order, </strong>entrevista que se puede leer completa en este <a href="https://www.yahoo.com/entertainment/peter-hook-reflects-40-years-after-suicide-of-joy-divisions-ian-curti-223344572.html?guccounter=1" target="_blank" rel="noopener">enlace.</a> </p>
+                <p>Peter Hook por su parte hace poco hablo de su sentir de culpa por la muerte de su amigo, y como los fans fueron duros después de formar<strong> New Order, </strong>entrevista que se puede leer completa en este <a href="https://www.yahoo.com/entertainment/peter-hook-reflects-40-years-after-suicide-of-joy-divisions-ian-curti-223344572.html?guccounter=1" target="_blank" rel="noopener noreferrer">enlace.</a> </p>
 
-                <p>También presentara el homenaje realizado en 2015 <strong><em>So This Is Permanent.</em></strong>, que es un concierto que se realizó en la iglesia a la que Curtis iba cuando era niño, y durante el que interpretaron todas las canciones de <strong>Joy Division</strong>. Este se puede ver por Youtube por 24 a partir de hoy el cual después de pondrá a la venta para recaudación de fondos con el fin de que sea donado a la <a href="https://www.justgiving.com/campaign/sothisispermanent" target="_blank" rel="noopener">The Epilepsy Society.</a></p>
+                <p>También presentara el homenaje realizado en 2015 <strong><em>So This Is Permanent.</em></strong>, que es un concierto que se realizó en la iglesia a la que Curtis iba cuando era niño, y durante el que interpretaron todas las canciones de <strong>Joy Division</strong>. Este se puede ver por Youtube por 24 a partir de hoy el cual después de pondrá a la venta para recaudación de fondos con el fin de que sea donado a la <a href="https://www.justgiving.com/campaign/sothisispermanent" target="_blank" rel="noopener noreferrer">The Epilepsy Society.</a></p>
 
                 <p>  </p>
 
@@ -574,21 +576,29 @@
     </div>
 
     <div class="radio-player" id="radioPlayer">
-        <div class="radio-toggle" id="radioToggle"><i class="fas fa-chevron-up"></i></div>
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
         <div class="radio-content">
             <div class="radio-live-dot"></div>
             <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
-            <button class="radio-play-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
-            <input type="range" class="radio-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
-            <button class="radio-close" id="radioClose"><i class="fas fa-times"></i></button>
+            <button type="button" class="radio-play-btn" id="playPauseBtn" aria-label="Reproducir radio"><i class="fas fa-play"></i></button>
+            <input type="range" class="radio-volume" id="volumeSlider" aria-label="Volumen de la radio" min="0" max="1" step="0.01" value="0.7">
+            <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar reproductor"><i class="fas fa-times"></i></button>
         </div>
     </div>
 
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
     <script src="../main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+
 </body>
 </html>
