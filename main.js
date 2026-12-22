@@ -68,14 +68,16 @@
     const volumeSlider = document.getElementById('volumeSlider');
     const radioClose = document.getElementById('radioClose');
     const radioToggle = document.getElementById('radioToggle');
+    const radioSectionName = document.querySelector('#radioSection .radio-section-name');
 
     let isPlaying = false;
-    let lastScrollY = 0;
 
     function setPlayButton(playing) {
         if (!playPauseBtn) return;
         playPauseBtn.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
         playPauseBtn.setAttribute('aria-label', playing ? 'Pausar radio' : 'Reproducir radio');
+        playPauseBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        if (radioPlayer) radioPlayer.classList.toggle('playing', playing);
     }
 
     function pauseRadio() {
@@ -91,6 +93,28 @@
         if (zenoAudio && !zenoAudio.paused) pauseRadio();
     };
 
+    function clearAutoplayHint() {
+        if (radioPlayer) radioPlayer.classList.remove('autoplay-hint');
+    }
+
+    function playRadio(fromAutoplay) {
+        if (!zenoAudio) return;
+        clearAutoplayHint();
+        zenoAudio.load();
+        const attempt = zenoAudio.play();
+        if (attempt && attempt.then) {
+            attempt.then(function () {
+                isPlaying = true;
+                setPlayButton(true);
+            }).catch(function () {
+                isPlaying = false;
+                setPlayButton(false);
+                radioClearState();
+                if (fromAutoplay && radioPlayer) radioPlayer.classList.add('autoplay-hint');
+            });
+        }
+    }
+
     if (playPauseBtn && zenoAudio) {
         zenoAudio.volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.7;
 
@@ -98,17 +122,7 @@
             if (isPlaying) {
                 pauseRadio();
             } else {
-                zenoAudio.load();
-                const attempt = zenoAudio.play();
-                if (attempt && attempt.then) {
-                    attempt.then(function () {
-                        isPlaying = true;
-                        setPlayButton(true);
-                    }).catch(function () {
-                        isPlaying = false;
-                        setPlayButton(false);
-                    });
-                }
+                playRadio(false);
             }
         });
 
@@ -129,22 +143,14 @@
     }
 
     if (radioToggle && radioPlayer) {
+        var radioToggleIcon = radioToggle.querySelector('i');
         radioToggle.addEventListener('click', function () {
-            radioPlayer.classList.toggle('collapsed');
+            var collapsed = radioPlayer.classList.toggle('collapsed');
+            radioToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            radioToggle.setAttribute('aria-label', collapsed ? 'Mostrar reproductor' : 'Minimizar reproductor');
+            if (radioToggleIcon) radioToggleIcon.className = collapsed ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
         });
     }
-
-    window.addEventListener('scroll', function () {
-        if (!radioPlayer || radioPlayer.classList.contains('hidden')) return;
-        const currentScrollY = window.scrollY;
-        // No esconder el reproductor mientras la radio está sonando
-        if (!isPlaying && currentScrollY > lastScrollY && currentScrollY > 100) {
-            radioPlayer.classList.add('player-hidden');
-        } else {
-            radioPlayer.classList.remove('player-hidden');
-        }
-        lastScrollY = currentScrollY;
-    }, { passive: true });
 
     /* -----------------------------------------------
        3. SCROLL REVEAL
@@ -263,19 +269,122 @@
     }
 
     /* -----------------------------------------------
-       9. NOW PLAYING (Zeno)
+       9. NOW PLAYING (Zeno) + SECCIÓN ACTUAL
        El EventSource se abre solo al reproducir y se
        cierra al cerrar el reproductor.
     ----------------------------------------------- */
-    var nowPlayingEl = null;
-    if (radioPlayer) {
+    var SECTION_PAGES = {
+        'index.html': 'Inicio',
+        'musica.html': 'Música',
+        'escena.html': 'Escena',
+        'bytemos.html': 'Bytemos',
+        'cultura.html': 'Cultura',
+        'pantallas.html': 'Pantallas',
+        'toyrockeando.html': 'Toy Rockeando',
+        'voces-del-ruido.html': 'Voces del Ruido',
+        'nosotros.html': 'Nosotros',
+        'archivo.html': 'Archivo',
+        'global.html': 'Global'
+    };
+
+    var SECTION_ALIASES = {
+        'musica': 'Música',
+        'escena': 'Escena',
+        'escena nacional': 'Escena',
+        'bytemos': 'Bytemos',
+        'cultura': 'Cultura',
+        'pantallas': 'Pantallas',
+        'cine': 'Pantallas',
+        'toy rockeando': 'Toy Rockeando',
+        'voces del ruido': 'Voces del Ruido',
+        'nosotros': 'Nosotros',
+        'archivo': 'Archivo',
+        'global': 'Global',
+        'comics': 'Bytemos',
+        'gamers': 'Bytemos',
+        'videojuegos': 'Bytemos',
+        'hard rock': 'Música',
+        'garage rock': 'Música',
+        'rock': 'Música',
+        'metal': 'Música',
+        'indie': 'Música',
+        'gótico': 'Música',
+        'gotico': 'Música',
+        'acid rock': 'Música',
+        'rock urbano': 'Música',
+        'rap': 'Música',
+        'hip hop': 'Música'
+    };
+
+    var SECTION_MONTHS = {
+        'notasenero': 'Notas de enero',
+        'notasfebrero': 'Notas de febrero',
+        'notasmarzo': 'Notas de marzo',
+        'notasabril': 'Notas de abril',
+        'notasmayo': 'Notas de mayo',
+        'notasjunio': 'Notas de junio',
+        'notasjulio': 'Notas de julio',
+        'notasagosto': 'Notas de agosto',
+        'notasseptiembre': 'Notas de septiembre',
+        'notasoctubre': 'Notas de octubre',
+        'notasnoviembre': 'Notas de noviembre',
+        'notasdiciembre': 'Notas de diciembre',
+        'notas2020': 'Notas 2020',
+        'notas2021': 'Notas 2021'
+    };
+
+    function normalizeSection(raw) {
+        if (!raw) return '';
+        var text = String(raw).split('//')[0].split('·')[0].trim();
+        if (!text) return '';
+        var key = text.toLowerCase();
+        if (key.normalize) {
+            key = key.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        return SECTION_ALIASES[key] || '';
+    }
+
+    function getCurrentSection() {
+        var path = window.location.pathname || '';
+        try { path = decodeURIComponent(path); } catch (e) {}
+        var parts = path.split('/').filter(Boolean);
+        var file = (parts[parts.length - 1] || 'index.html').toLowerCase();
+        if (SECTION_PAGES[file]) return SECTION_PAGES[file];
+
+        var meta = document.querySelector('meta[property="article:section"]');
+        var tag = document.querySelector('.tag-sec, .tag-cat');
+        var candidates = [
+            meta ? meta.getAttribute('content') : '',
+            tag ? tag.textContent : ''
+        ];
+        for (var i = 0; i < candidates.length; i++) {
+            var normalized = normalizeSection(candidates[i]);
+            if (normalized) return normalized;
+        }
+
+        for (var j = 0; j < parts.length - 1; j++) {
+            var folder = parts[j].toLowerCase();
+            if (SECTION_MONTHS[folder]) return SECTION_MONTHS[folder];
+        }
+        return 'El Rock';
+    }
+
+    if (radioSectionName) {
+        radioSectionName.textContent = getCurrentSection();
+    }
+
+    var nowPlayingEl = document.getElementById('radioNowPlaying');
+    if (radioPlayer && !nowPlayingEl) {
         var radioContent = radioPlayer.querySelector('.radio-content');
         var radioLabel = radioPlayer.querySelector('.radio-label');
-        if (radioContent && radioLabel && !radioPlayer.querySelector('.radio-now-playing')) {
+        if (radioContent && radioLabel) {
             nowPlayingEl = document.createElement('span');
             nowPlayingEl.className = 'radio-now-playing';
             nowPlayingEl.id = 'radioNowPlaying';
-            radioContent.insertBefore(nowPlayingEl, radioLabel.nextSibling);
+            nowPlayingEl.setAttribute('aria-live', 'polite');
+            var radioInfo = radioLabel.parentNode && radioLabel.parentNode.classList && radioLabel.parentNode.classList.contains('radio-info')
+                ? radioLabel.parentNode : radioContent;
+            radioInfo.appendChild(nowPlayingEl);
         }
     }
 
@@ -337,12 +446,17 @@
         zenoAudio.addEventListener('playing', function () {
             isPlaying = true;
             setPlayButton(true);
+            clearAutoplayHint();
             radioSaveState();
             startNowPlaying();
         });
 
         zenoAudio.addEventListener('pause', radioClearState);
-        zenoAudio.addEventListener('error', radioClearState);
+        zenoAudio.addEventListener('error', function () {
+            isPlaying = false;
+            setPlayButton(false);
+            radioClearState();
+        });
 
         window.addEventListener('pagehide', function () {
             if (isPlaying) radioSaveState();
@@ -364,19 +478,32 @@
             }
         } catch (e) {}
 
+        var AUTOPLAY_KEY = 'erd_radio_autoplay_tried';
+
+        function isStandaloneMode() {
+            try {
+                if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+                if (window.navigator.standalone === true) return true;
+            } catch (e) {}
+            return false;
+        }
+
+        function autoplayAlreadyTried() {
+            try { return sessionStorage.getItem(AUTOPLAY_KEY) === '1'; } catch (e) { return false; }
+        }
+
+        function markAutoplayTried() {
+            try { sessionStorage.setItem(AUTOPLAY_KEY, '1'); } catch (e) {}
+        }
+
         if (shouldResume) {
-            zenoAudio.load();
-            var resumeAttempt = zenoAudio.play();
-            if (resumeAttempt && resumeAttempt.then) {
-                resumeAttempt.then(function () {
-                    isPlaying = true;
-                    setPlayButton(true);
-                }).catch(function () {
-                    isPlaying = false;
-                    setPlayButton(false);
-                    radioClearState();
-                });
-            }
+            markAutoplayTried();
+            playRadio(false);
+        } else if (isStandaloneMode() && !autoplayAlreadyTried()) {
+            // En la PWA instalada intentamos arrancar la radio al abrir.
+            // Si el navegador bloquea el autoplay, el botón de play pulsa como aviso.
+            markAutoplayTried();
+            playRadio(true);
         }
     }
 

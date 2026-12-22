@@ -47,7 +47,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="El Rock">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
 
     <!-- SCHEMA.ORG JSON-LD -->
@@ -415,9 +415,10 @@
             .ruido-box-white { padding: 40px 20px; }
             .cta-buttons-row { flex-direction: column; }
             .btn-ruido { text-align: center; }
-            .ruido-fondo-rojo { top: 15px; left: 15px; }
-            .aliados-header { padding: 0 20px; gap: 12px; }
-            .aliados-header-line { width: 30px; }
+            .ruido-fondo-rojo { top: 12px; left: 12px; width: calc(100% - 12px); height: calc(100% - 12px); }
+            .aliados-header { padding: 0 20px; gap: 8px; flex-wrap: wrap; }
+            .aliados-header-line { display: none; }
+            .aliados-header-label { font-size: 1rem; line-height: 1.15; letter-spacing: .5px; white-space: normal; text-align: center; }
             .partner-logo { width: 140px; height: 105px; padding: 12px; }
             .aliados-marquee::before, .aliados-marquee::after { width: 50px; }
             .section-divider { margin: 0 0 25px; }
@@ -435,12 +436,13 @@
             .ruido-box-white { padding: 30px 15px; }
             .cta-desc-container { padding-left: 12px; border-left-width: 5px; }
             .decibels-dedicated { padding: 20px 15px; }
-            .aliados-header-label { font-size: 1.1rem; }
+            .aliados-header-label { font-size: 0.95rem; letter-spacing: .3px; }
             .aliados-subtitle { letter-spacing: 2px; font-size: 9px; }
             .partner-logo { width: 120px; height: 95px; }
             .partner-name { font-size: 8px; }
         }
     </style>
+    <link rel="stylesheet" href="radio.css?v=5">
 </head>
 <body>
 
@@ -925,11 +927,15 @@
 </script>
 
     <!-- RADIO PLAYER -->
-    <div class="radio-player" id="radioPlayer">
-        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
-        <div class="radio-content">
-            <div class="radio-live-dot"></div>
-            <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
+    <div class="radio-player" id="radioPlayer" role="region" aria-label="Radio en vivo: El Rock de todos los Días">
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Minimizar reproductor" aria-expanded="true" aria-controls="radioContent"><i class="fas fa-chevron-down"></i></button>
+        <div class="radio-content" id="radioContent">
+            <div class="radio-live-dot" aria-hidden="true"></div>
+            <div class="radio-info">
+                <span class="radio-label"><span class="radio-label-long">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span><span class="radio-label-short">RADIO EN VIVO</span></span>
+                <span class="radio-section" id="radioSection"><span class="radio-section-kicker">ESTÁS EN:</span><span class="radio-section-name">INICIO</span></span>
+                <span class="radio-now-playing" id="radioNowPlaying" aria-live="polite"></span>
+            </div>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
@@ -939,7 +945,7 @@
         </div>
     </div>
 
-    <script src="main.js?v=4"></script>
+    <script src="main.js?v=5"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {

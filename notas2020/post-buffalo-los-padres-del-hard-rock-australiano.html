@@ -427,6 +427,7 @@
     </style>
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#df2525">
+    <link rel="stylesheet" href="../radio.css?v=5">
 </head>
 <body>
 
@@ -542,11 +543,15 @@
         </aside>
     </div>
 
-    <div class="radio-player" id="radioPlayer">
-        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Mostrar u ocultar reproductor"><i class="fas fa-chevron-up"></i></button>
-        <div class="radio-content">
-            <div class="radio-live-dot"></div>
-            <span class="radio-label">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span>
+    <div class="radio-player" id="radioPlayer" role="region" aria-label="Radio en vivo: El Rock de todos los Días">
+        <button type="button" class="radio-toggle" id="radioToggle" aria-label="Minimizar reproductor" aria-expanded="true" aria-controls="radioContent"><i class="fas fa-chevron-down"></i></button>
+        <div class="radio-content" id="radioContent">
+            <div class="radio-live-dot" aria-hidden="true"></div>
+            <div class="radio-info">
+                <span class="radio-label"><span class="radio-label-long">EN VIVO — EL ROCK DE TODOS LOS DÍAS</span><span class="radio-label-short">RADIO EN VIVO</span></span>
+                <span class="radio-section" id="radioSection"><span class="radio-section-kicker">ESTÁS EN:</span><span class="radio-section-name">INICIO</span></span>
+                <span class="radio-now-playing" id="radioNowPlaying" aria-live="polite"></span>
+            </div>
             <audio id="zenoAudio" preload="none">
                 <source src="https://stream.zeno.fm/suqqst6xaq8uv" type="audio/mpeg">
             </audio>
@@ -558,7 +563,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
-    <script src="../main.js"></script>
+    <script src="../main.js?v=5"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {
