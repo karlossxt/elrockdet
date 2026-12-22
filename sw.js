@@ -1,7 +1,8 @@
-const CACHE_NAME = 'elrock-v2';
+const CACHE_NAME = 'elrock-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',
+  '/offline.html',
   '/styles.css',
   '/main.js',
   '/likes.js',
@@ -10,7 +11,12 @@ const CORE_ASSETS = [
   '/favicon-32.png',
   '/favicon-16.png',
   '/favicon-180.png',
-  '/logo-rock.webp'
+  '/logo-rock.webp',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/maskable-192.png',
+  '/icons/maskable-512.png',
+  '/icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   // Recursos de terceros: dejar que el navegador los maneje
   if (url.origin !== location.origin) return;
 
-  // Navegación: red primero, con respaldo en caché
+  // Navegación: red primero, con respaldo en caché y página sin conexión
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -52,7 +58,9 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match('/offline.html'))
+        )
     );
     return;
   }
