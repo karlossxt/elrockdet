@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "mx.com.elrockdetodoslosdias.app",
+      "sha256_cert_fingerprints": [
+        "REEMPLAZAR_CON_SHA256_DE_UPLOAD_KEY",
+        "REEMPLAZAR_CON_SHA256_DE_PLAY_APP_SIGNING"
+      ]
+    }
+  }
+]
