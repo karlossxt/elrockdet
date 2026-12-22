@@ -1,10 +1,12 @@
-const CACHE_NAME = 'elrock-v3';
+const CACHE_NAME = 'elrock-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/offline.html',
   '/styles.css',
+  '/styles.css?v=4',
   '/main.js',
+  '/main.js?v=4',
   '/likes.js',
   '/manifest.json',
   '/fontawesome-all.min.css',

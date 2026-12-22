@@ -47,7 +47,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="El Rock">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
 
     <!-- SCHEMA.ORG JSON-LD -->
@@ -450,7 +450,7 @@
         <a href="index.html" class="logo">
             <img src="logo-rock.webp" alt="El Rock de todos los Días - Inicio" class="nav-logo-icon">
         </a>
-        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="fas fa-bars"></i></button>
         <div class="nav-links" id="menu">
             <a href="musica.html">Música</a>
             <a href="escena.html">Escena</a>
@@ -521,80 +521,102 @@
     </div>
 </section>
     <!-- NUEVOS DECIBELES -->
-<div class="decibels-dedicated">
-    <div style="font-family:'Space Mono'; font-size:10px; font-weight:700; letter-spacing:3px; color:var(--green); text-transform:uppercase; margin-bottom:20px; text-align:center;">NUEVOS DECIBELES</div>
-    <div class="decibels-grid">
-        <button type="button" class="decibels-card"
-           data-artist="RUIDO NOCTURNO"
-           data-song="ENGAÑAR A LA MUERTE"
-           data-img="notasoctubre/ruido-nocturno-enganar-a-la-muerte-hero.webp"
-           data-embed="https://open.spotify.com/embed/album/5MyHYN3ZSKvcsFUAk27AFq"
-           data-link="https://open.spotify.com/intl-es/album/5MyHYN3ZSKvcsFUAk27AFq"
-           data-link-label="Escuchar en Spotify →"
-           data-note="notasoctubre/postRuidoNocturnoEnganarALaMuerte.html"
-           data-desc="Ruido Nocturno lanza 'Engañar a la muerte', su segundo álbum: 11 canciones de rock alternativo sobre el paso del tiempo, la nostalgia y el crecimiento personal.">
-            <img src="notasoctubre/ruido-nocturno-enganar-a-la-muerte-hero.webp" alt="Ruido Nocturno - Engañar a la muerte" loading="lazy">
-            <div class="decibels-card-meta">
-                <span class="decibels-card-song">ENGAÑAR A LA MUERTE</span>
-                <span class="decibels-card-artist">RUIDO NOCTURNO</span>
-            </div>
-        </button>
-        <button type="button" class="decibels-card"
-           data-artist="DARK SHADOW"
-           data-song="BRAVE THE STORM"
-           data-img="notasoctubre/dark-shadow-brave-the-storm-hero.webp"
-           data-embed="https://www.youtube.com/embed/mw0OcvHNiAU"
-           data-link="https://www.youtube.com/watch?v=mw0OcvHNiAU"
-           data-link-label="Ver en YouTube →"
-           data-note="notasoctubre/postDarkShadowBraveTheStorm.html"
-           data-desc="Dark Shadow presenta 'Brave the Storm', cuarto sencillo de 'Chapter Two: Celestial Bodies'. Power metal sinfónico colombiano bajo Sodeh Records.">
-            <img src="notasoctubre/dark-shadow-brave-the-storm-hero.webp" alt="Dark Shadow - Brave the Storm" loading="lazy">
-            <div class="decibels-card-meta">
-                <span class="decibels-card-song">BRAVE THE STORM</span>
-                <span class="decibels-card-artist">DARK SHADOW</span>
-            </div>
-        </button>
-        <button type="button" class="decibels-card"
-           data-artist="ARUSAL"
-           data-song="REVERBERACIÓN"
-           data-img="notasjulio/REVERBERACI%C3%93N.webp"
-           data-embed="https://open.spotify.com/embed/album/03SpyzWg7P2CS68ENL0kdT"
-           data-link="https://open.spotify.com/intl-es/album/03SpyzWg7P2CS68ENL0kdT"
-           data-desc="Arusal presenta 'Reverberación', un viaje sonoro que fusiona texturas orgánicas con electrónica. Una producción independiente que expande los límites del rock progresivo en México.">
-            <img src="notasjulio/REVERBERACI%C3%93N.webp" alt="Arusal - Reverberación" loading="lazy">
-            <div class="decibels-card-meta">
-                <span class="decibels-card-song">REVERBERACIÓN</span>
-                <span class="decibels-card-artist">ARUSAL</span>
-            </div>
-        </button>
-        <button type="button" class="decibels-card"
-           data-artist="ASEDIO"
-           data-song="SED DE ANIQUILACIÓN"
-           data-img="notasjulio/sedasedioportada.webp"
-           data-embed="https://www.youtube.com/embed/wjCProX4Yvk"
-           data-link="https://www.youtube.com/watch?v=wjCProX4Yvk"
-           data-desc="Asedio regresa con 'Sed de Aniquilación', un track de metal crudo que no da tregua. Potencia, actitud y la esencia del underground mexicano en cada riff.">
-            <img src="notasjulio/sedasedioportada.webp" alt="Asedio - Sed de Aniquilación" loading="lazy">
-            <div class="decibels-card-meta">
-                <span class="decibels-card-song">SED DE ANIQUILACIÓN</span>
-                <span class="decibels-card-artist">ASEDIO</span>
-            </div>
-        </button>
-        <button type="button" class="decibels-card"
-           data-artist="DAKURI"
-           data-song="VOICES"
-           data-img="notasjulio/dakuriportada.webp"
-           data-embed="https://open.spotify.com/embed/album/1mkFlX43ECDAzPDAW4Asy5"
-           data-link="https://open.spotify.com/intl-es/album/1mkFlX43ECDAzPDAW4Asy5"
-           data-desc="Dakuri explora nuevas texturas vocales y electrónicas en 'Voices'. Un EP que desafía géneros y demuestra la versatilidad de la escena independiente.">
-            <img src="notasjulio/dakuriportada.webp" alt="Dakuri - Voices" loading="lazy">
-            <div class="decibels-card-meta">
-                <span class="decibels-card-song">VOICES</span>
-                <span class="decibels-card-artist">DAKURI</span>
-            </div>
-        </button>
+    <div class="decibels-dedicated">
+        <div style="font-family:'Space Mono'; font-size:10px; font-weight:700; letter-spacing:3px; color:var(--green); text-transform:uppercase; margin-bottom:8px; text-align:center;">NUEVOS DECIBELES // LO MEJOR DE 2026</div>
+        <p style="font-family:'Space Mono', monospace; font-size:11px; color:#777; text-align:center; max-width:640px; margin:0 auto 24px; line-height:1.7;">Nuestra selección de los discos y estrenos que marcaron el año. Toca una portada para escucharlo y leer la nota.</p>
+        <div class="decibels-grid">
+            <button type="button" class="decibels-card"
+               data-artist="THE WARNING"
+               data-song="EVERYTHING'S FALLING"
+               data-img="notasagosto/THE-WARNING-PORTADA.webp"
+               data-embed="https://open.spotify.com/embed/album/5ALmIZchDuwnbsOAbmhADv"
+               data-link="https://open.spotify.com/intl-es/album/5ALmIZchDuwnbsOAbmhADv"
+               data-link-label="Escuchar en Spotify →"
+               data-note="notasagosto/postTheWarning.html"
+               data-desc="El quinto álbum de las hermanas Villarreal, publicado el 28 de agosto de 2026: hard rock y rock alternativo con un giro más oscuro y ambicioso.">
+                <img src="notasagosto/THE-WARNING-PORTADA.webp" alt="The Warning - Everything's Falling" loading="lazy">
+                <div class="decibels-card-meta">
+                    <span class="decibels-card-song">EVERYTHING'S FALLING</span>
+                    <span class="decibels-card-artist">THE WARNING</span>
+                </div>
+            </button>
+            <button type="button" class="decibels-card"
+               data-artist="ATERCIOPELADOS"
+               data-song="LA PIPA DE LA PAZ – 30 AÑOS"
+               data-img="notasdiciembre/aterciopelados-pipa-paz-30-anos.webp"
+               data-embed="https://open.spotify.com/embed/album/5yb0MvM8eBcJG4D9UFh5s6"
+               data-link="https://open.spotify.com/intl-es/album/5yb0MvM8eBcJG4D9UFh5s6"
+               data-link-label="Escuchar en Spotify →"
+               data-note="notasdiciembre/postEstrenosDiciembre2026.html"
+               data-desc="Siete canciones que revisitan La Pipa de La Paz (1996) con Enrique Bunbury, Manuel Medrano, Puerto Candelaria y La Muchacha. El EP llegó el 10 de diciembre para celebrar 30 años del disco.">
+                <img src="notasdiciembre/aterciopelados-pipa-paz-30-anos.webp" alt="Aterciopelados - La Pipa de La Paz, 30 Años" loading="lazy">
+                <div class="decibels-card-meta">
+                    <span class="decibels-card-song">LA PIPA DE LA PAZ – 30 AÑOS</span>
+                    <span class="decibels-card-artist">ATERCIOPELADOS</span>
+                </div>
+            </button>
+            <button type="button" class="decibels-card"
+               data-artist="KINTO SOL"
+               data-song="DÍAS FRÍOS"
+               data-img="notasdiciembre/kintosol-portada.webp"
+               data-embed="https://open.spotify.com/embed/album/6BBhuRZpvz8FKjMuAt1hop"
+               data-link="https://open.spotify.com/intl-es/album/6BBhuRZpvz8FKjMuAt1hop"
+               data-link-label="Escuchar en Spotify →"
+               data-note="notasdiciembre/postKintoSolDiasFrios.html"
+               data-desc="El vigésimo álbum de los hermanos García, publicado el 13 de noviembre de 2026: diez canciones sobre migración, identidad y orgullo mexicano desde Milwaukee.">
+                <img src="notasdiciembre/kintosol-portada.webp" alt="Kinto Sol - Días Fríos" loading="lazy">
+                <div class="decibels-card-meta">
+                    <span class="decibels-card-song">DÍAS FRÍOS</span>
+                    <span class="decibels-card-artist">KINTO SOL</span>
+                </div>
+            </button>
+            <button type="button" class="decibels-card"
+               data-artist="ROCO PACHUKOTE"
+               data-song="PIEL DE OBSIDIANA"
+               data-img="notasdiciembre/roco-pachukote-portada.webp"
+               data-embed="https://www.youtube.com/embed/oh7H_r5v8Cc"
+               data-link="https://www.youtube.com/watch?v=oh7H_r5v8Cc"
+               data-link-label="Ver en YouTube →"
+               data-note="notasdiciembre/postRocoPachukotePielDeObsidiana.html"
+               data-desc="El vocalista de Maldita Vecindad celebra al xoloitzcuintle con bullerengue, cumbia, ska y funk, junto a La India Colombiana y Legend Medicina Sónica. Salió el 27 de octubre de 2026.">
+                <img src="notasdiciembre/roco-pachukote-portada.webp" alt="Roco Pachukote - Piel de Obsidiana" loading="lazy">
+                <div class="decibels-card-meta">
+                    <span class="decibels-card-song">PIEL DE OBSIDIANA</span>
+                    <span class="decibels-card-artist">ROCO PACHUKOTE</span>
+                </div>
+            </button>
+            <button type="button" class="decibels-card"
+               data-artist="ANNA FIORI"
+               data-song="METZTLI"
+               data-img="notasmayo/anna-fiori-metztli-hero.webp"
+               data-embed="https://open.spotify.com/embed/album/0mCrlWSxBpd97RvQoFzvFC"
+               data-link="https://open.spotify.com/intl-es/album/0mCrlWSxBpd97RvQoFzvFC"
+               data-link-label="Escuchar en Spotify →"
+               data-note="notasmayo/postAnnaFiori.html"
+               data-desc="Metal sinfónico y cinemático con coros en náhuatl e instrumentación prehispánica. Un álbum conceptual sobre el duelo producido por Vikram Shankar, publicado el 21 de mayo de 2026.">
+                <img src="notasmayo/anna-fiori-metztli-hero.webp" alt="Anna Fiori - Metztli" loading="lazy">
+                <div class="decibels-card-meta">
+                    <span class="decibels-card-song">METZTLI</span>
+                    <span class="decibels-card-artist">ANNA FIORI</span>
+                </div>
+            </button>
+            <button type="button" class="decibels-card"
+               data-artist="DIIV"
+               data-song="ZIRP!"
+               data-img="notasagosto/DIIV-ZIRP-PORTADA.webp"
+               data-embed="https://open.spotify.com/embed/album/5c0apRbvlzHy0JCWSk7x6E"
+               data-link="https://open.spotify.com/intl-es/album/5c0apRbvlzHy0JCWSk7x6E"
+               data-link-label="Escuchar en Spotify →"
+               data-note="notasagosto/postDIIV.html"
+               data-desc="El quinto álbum de DIIV, producido por A. G. Cook: shoegaze, grunge y sensibilidad pop bajo el concepto de 'La Nueva Alternativa'. Salió el 30 de octubre de 2026.">
+                <img src="notasagosto/DIIV-ZIRP-PORTADA.webp" alt="DIIV - ZIRP!" loading="lazy">
+                <div class="decibels-card-meta">
+                    <span class="decibels-card-song">ZIRP!</span>
+                    <span class="decibels-card-artist">DIIV</span>
+                </div>
+            </button>
+        </div>
     </div>
-</div>
     <main class="content-wrapper">
 
         <div class="section-header-bar">
@@ -841,6 +863,7 @@
             card.addEventListener('click', function(e) {
                 e.preventDefault();
                 art.src = this.dataset.img;
+                art.alt = this.dataset.song + ' - ' + this.dataset.artist;
                 artist.textContent = this.dataset.artist;
                 song.textContent = this.dataset.song;
                 desc.textContent = this.dataset.desc;
@@ -916,7 +939,7 @@
         </div>
     </div>
 
-    <script src="main.js"></script>
+    <script src="main.js?v=4"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {

@@ -18,12 +18,14 @@
         function toggleMenu(force) {
             const isOpen = force !== undefined ? force : !menu.classList.contains('active');
             menu.classList.toggle('active', isOpen);
+            document.body.classList.toggle('menu-open', isOpen);
             burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             burger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
             if (burgerIcon) burgerIcon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
         }
 
         burger.addEventListener('click', function (e) {
+            e.preventDefault();
             e.stopPropagation();
             toggleMenu();
         });
@@ -41,7 +43,19 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && menu.classList.contains('active')) {
                 toggleMenu(false);
+                burger.focus();
             }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768 && menu.classList.contains('active')) {
+                toggleMenu(false);
+            }
+        });
+
+        // Si la página se restaura desde caché, el menú nunca debe quedar abierto.
+        window.addEventListener('pageshow', function () {
+            toggleMenu(false);
         });
     }
 

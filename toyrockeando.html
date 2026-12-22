@@ -29,7 +29,7 @@
     <!-- Fuentes y Font Awesome para el ícono de Facebook -->
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Space+Mono:wght@400;700&family=Inter:wght@400;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="fontawesome-all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
     
     <style>
         html, body {
@@ -183,7 +183,7 @@
         <a href="index.html" class="logo">
             <img src="logo-rock.webp" alt="El Rock de todos los Días - Inicio" class="nav-logo-icon">
         </a>
-        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <button type="button" class="burger-menu" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="fas fa-bars"></i></button>
         <div class="nav-links" id="menu">
             <a href="musica.html">Música</a>
             <a href="escena.html">Escena</a>
@@ -343,7 +343,7 @@
         </div>
     </div>
 
-    <script src="main.js"></script>
+    <script src="main.js?v=4"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {
